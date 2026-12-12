@@ -1,0 +1,19 @@
+[project]
+name = "skillcorner-opendata"
+version = "0.1.0"
+requires-python = ">=3.10.16"
+dependencies = [
+    "huggingface-hub>=1.31.0",
+    "humanize>=4.16.0",
+    "kloppy>=3.19.0",
+    "matplotlib>=3.10.9",
+    "mkdocs-jupyter>=0.24.0",
+    "mkdocs-material>=9.5.0",
+    "mplsoccer<1.8",
+    "numpy>=2.2.6",
+    "pandas==2.2.2",
+    "polars>=1.44.2",
+    "skillcorner==3.1",
+    "skillcornerviz>=1.2.2",
+    "tqdm>=4.70.1",
+]

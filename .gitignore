@@ -1,14 +1,25 @@
 # Global/macOS
 .DS_Store
 .claude/
+.codex/
+.agents/
+.aws
 
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 venv/
+.venv/
 .env
+.env.*
+!.env.example
 .pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+npm-debug.log*
 
 # IDEs
 .idea/
@@ -17,8 +28,6 @@ venv/
 # Project-specific
 archive/
 notebooks/exploratory/
-
-.agents/
 
 # MkDocs
 site/
