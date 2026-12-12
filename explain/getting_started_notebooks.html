@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started Notebooks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column; each notebook is a section with text beside its visual,
+   stacking to one column on phones. Pitch-green accent, orange for secondary highlights
+   (the same two highlight colours the notebooks' charts use). */
+:root {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --fg: #16201a;
+  --muted: #5a6860;
+  --line: #d4dcd6;
+  --dot: #b9c4bd;
+  --accent: #006d00;
+  --accent-soft: #e2efe0;
+  --second: #c96f1c;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1512; --surface: #18201b; --fg: #e4ebe6; --muted: #9aa9a0;
+    --line: #2c3a32; --dot: #4a5a50; --accent: #49c26a; --accent-soft: #1d3324;
+    --second: #f0a052; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1512; --surface: #18201b; --fg: #e4ebe6; --muted: #9aa9a0;
+  --line: #2c3a32; --dot: #4a5a50; --accent: #49c26a; --accent-soft: #1d3324;
+  --second: #f0a052; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 72px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); text-transform: uppercase; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+code { background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 3px; overflow-wrap: anywhere; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.note { font-size: 0.82rem; color: var(--muted); }
+
+/* header */
+header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 36px; border-bottom: 2px solid var(--fg); }
+
+/* the 3-step path */
+.path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-block: 32px 8px; }
+.step { position: relative; padding: 18px 26px 18px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.step + .step { padding-left: 26px; border-left: 1px solid var(--line); }
+.step .num { font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--accent); }
+.step b { font-weight: 600; }
+.step p { font-size: 0.93rem; color: var(--muted); }
+.step .builds { font-family: var(--mono); font-size: 0.75rem; color: var(--fg); }
+@media (max-width: 720px) {
+  .path { grid-template-columns: 1fr; }
+  .step, .step + .step { padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* sections */
+section { padding-block: 56px 8px; display: flex; flex-direction: column; gap: 28px; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; }
+.sec-head .file { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: start; }
+@media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel-title { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* formulas */
+.formulas { display: flex; flex-direction: column; gap: 10px; }
+.formula { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 2px; }
+.formula .name { font-weight: 600; }
+.formula .eq { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* normalisation bars */
+.bars-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.barset { display: flex; flex-direction: column; gap: 8px; }
+.barset .lbl { font-size: 0.8rem; color: var(--muted); }
+.cols { display: flex; align-items: flex-end; gap: 14px; height: 130px; border-bottom: 1px solid var(--fg); padding-inline: 6px; }
+.col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; }
+.col .v { font-family: var(--mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.col .b { width: 100%; max-width: 54px; background: var(--dot); border-radius: 2px 2px 0 0; }
+.col .b.hl { background: var(--accent); }
+.who { display: flex; gap: 14px; padding-inline: 6px; }
+.who span { flex: 1; text-align: center; font-size: 0.75rem; color: var(--muted); line-height: 1.3; }
+
+/* chart gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.card svg { width: 100%; height: auto; display: block; }
+.card h3 { font-size: 1.2rem; }
+.card p { font-size: 0.86rem; color: var(--muted); }
+
+/* svg tokens */
+.s-fg { fill: var(--fg); }
+.s-muted { fill: var(--muted); }
+.s-dot { fill: var(--dot); }
+.s-acc { fill: var(--accent); }
+.s-sec { fill: var(--second); }
+.s-soft { fill: var(--accent-soft); }
+.s-none { fill: none; }
+.k-line { stroke: var(--line); }
+.k-fg { stroke: var(--fg); }
+.k-acc { stroke: var(--accent); }
+.k-muted { stroke: var(--muted); }
+svg text { font-family: var(--mono); }
+
+/* z-score flow */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.flow .node { flex: 1 1 140px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.flow .node b { font-weight: 600; font-size: 0.95rem; }
+.flow .node span { font-size: 0.82rem; color: var(--muted); }
+.flow .node .mono { color: var(--fg); }
+.flow .arrow { align-self: center; color: var(--accent); font-family: var(--display); font-size: 1.6rem; }
+.flow .node.out { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 640px) { .flow .arrow { display: none; } .flow .node { flex-basis: 100%; } }
+
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .groups { grid-template-columns: 1fr; } }
+.group { border-top: 3px solid var(--accent); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.group.inv { border-top-color: var(--second); }
+.group h3 { font-size: 1.25rem; }
+.group ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.group li { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+.tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 3px; background: var(--accent-soft); color: var(--fg); align-self: flex-start; }
+.group.inv .tag { color: var(--second); background: transparent; border: 1px solid var(--second); }
+
+/* worked example table */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 600; border-bottom: 2px solid var(--fg); }
+
+/* merge diagram */
+.merge { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.sources { display: flex; flex-direction: column; gap: 8px; }
+.src { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; }
+.src b { display: block; font-weight: 600; font-size: 0.92rem; }
+.src span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
+.join { border: 2px dashed var(--accent); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.join b { font-weight: 600; }
+.join span { font-size: 0.82rem; color: var(--muted); }
+.merge .arrow { color: var(--accent); font-family: var(--display); font-size: 1.8rem; }
+.outs { display: flex; flex-direction: column; gap: 8px; }
+.outs .src { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 760px) {
+  .merge { grid-template-columns: 1fr; }
+  .merge .arrow { transform: rotate(90deg); justify-self: center; line-height: 1; }
+}
+
+.archetypes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .archetypes { grid-template-columns: 1fr; } }
+.arch { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.arch h3 { font-size: 1.5rem; }
+.arch p { font-size: 0.9rem; color: var(--muted); }
+.arch ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; font-size: 0.86rem; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+
+/* glossary */
+dl.gloss { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 24px; margin: 0; }
+dl.gloss dt { font-family: var(--mono); font-size: 0.86rem; font-weight: 500; color: var(--accent); }
+dl.gloss dd { margin: 0; font-size: 0.93rem; max-width: 65ch; }
+@media (max-width: 520px) { dl.gloss { grid-template-columns: 1fr; gap: 2px; } dl.gloss dd { margin-bottom: 10px; } }
+
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">SkillCorner open data · A-League 2024/25 · tutorials/01</span>
+  <h1>Getting Started Notebooks</h1>
+  <p class="lede">Three short Jupyter notebooks that go from one season of player stats to scouting archetypes. Each part reuses what the part before it taught.</p>
+
+  <div class="path">
+    <div class="step">
+      <span class="num">1</span>
+      <b>Make the data fair, then plot it</b>
+      <p>Turn season totals into per-90 rates and draw bar, swarm, scatter and radar charts.</p>
+      <span class="builds">physical data · one metric at a time</span>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <b>Combine metrics into one score</b>
+      <p>Merge several related metrics into a composite Z-score, such as "Intensity".</p>
+      <span class="builds">physical data · composite scores</span>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <b>Define striker types</b>
+      <p>Join three datasets and score every centre forward as Direct, Link-Up or Target.</p>
+      <span class="builds">physical + runs + passing · archetypes</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PART 1 ============ -->
+<section id="part1">
+  <div class="sec-head">
+    <span class="eyebrow">Part 1</span>
+    <h2>Normalise, then visualise</h2>
+    <span class="file">Part1_Visualization_with_SkillCorner_Tutorial.ipynb</span>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <p>The physical CSV holds <strong>season totals</strong>. A player who started every game will have more sprints than a squad player simply because they played more. Before comparing anyone, the notebook turns totals into rates.</p>
+      <div class="formulas">
+        <div class="formula">
+          <span class="name">Per 90 minutes</span>
+          <span class="eq">hi_count_full_all / minutes_full_all × 90</span>
+        </div>
+        <div class="formula">
+          <span class="name">Per 60 minutes of ball in play</span>
+          <span class="eq">(count_tip + count_otip) × 60 / (minutes_tip + minutes_otip)</span>
+        </div>
+        <div class="formula">
+          <span class="name">Minimum sample</span>
+          <span class="eq">count_match ≥ 5</span>
+        </div>
+      </div>
+      <p class="note">Ball-in-play time adds the minutes when the player's team has the ball (TIP) to the minutes when the opponent has it (OTIP). Stoppages are left out.</p>
+    </div>
+
+    <div class="panel">
+      <span class="panel-title">Why per 90 matters (example numbers)</span>
+      <div class="bars-compare">
+        <div class="barset">
+          <span class="lbl">Season total HI efforts</span>
+          <div class="cols">
+            <div class="col"><span class="v">300</span><div class="b" style="height:80%"></div></div>
+            <div class="col"><span class="v">300</span><div class="b" style="height:80%"></div></div>
+          </div>
+          <div class="who"><span>Player A<br>1,800 min</span><span>Player B<br>900 min</span></div>
+        </div>
+        <div class="barset">
+          <span class="lbl">HI efforts per 90</span>
+          <div class="cols">
+            <div class="col"><span class="v">15</span><div class="b" style="height:40%"></div></div>
+            <div class="col"><span class="v">30</span><div class="b hl" style="height:80%"></div></div>
+          </div>
+          <div class="who"><span>Player A</span><span>Player B</span></div>
+        </div>
+      </div>
+      <p class="note">The totals are identical. Per 90, Player B does twice the high-intensity work.</p>
+    </div>
+  </div>
+
+  <h3>The four chart types it teaches</h3>
+  <div class="gallery">
+    <div class="card">
+      <svg viewBox="0 0 160 112" role="img" aria-label="Horizontal bar chart, top five bars highlighted">
+        <g>
+          <rect class="s-acc" x="10" y="6"  width="140" height="7" rx="1"/>
+          <rect class="s-acc" x="10" y="16" width="132" height="7" rx="1"/>
+          <rect class="s-acc" x="10" y="26" width="126" height="7" rx="1"/>
+          <rect class="s-acc" x="10" y="36" width="121" height="7" rx="1"/>
+          <rect class="s-acc" x="10" y="46" width="116" height="7" rx="1"/>
+          <rect class="s-dot" x="10" y="56" width="110" height="7" rx="1"/>
+          <rect class="s-dot" x="10" y="66" width="105" height="7" rx="1"/>
+          <rect class="s-dot" x="10" y="76" width="101" height="7" rx="1"/>
+          <rect class="s-dot" x="10" y="86" width="97"  height="7" rx="1"/>
+          <rect class="s-dot" x="10" y="96" width="94"  height="7" rx="1"/>
+        </g>
+        <line class="k-fg" x1="10" y1="4" x2="10" y2="106" stroke-width="1"/>
+      </svg>
+      <h3>Bar chart</h3>
+      <p>Top 10 players by PSV-99 (top sprint speed). The top 5 are highlighted.</p>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 160 112" role="img" aria-label="Swarm plot by position with one team's players highlighted">
+        <g class="s-muted" font-size="7">
+          <text x="2" y="17">CB</text><text x="2" y="37">CF</text><text x="2" y="57">MF</text><text x="2" y="77">WA</text><text x="2" y="97">FB</text>
+        </g>
+        <g class="s-dot">
+          <circle cx="52" cy="14" r="3"/><circle cx="60" cy="11" r="3"/><circle cx="66" cy="16" r="3"/><circle cx="75" cy="12" r="3"/><circle cx="80" cy="17" r="3"/><circle cx="86" cy="13" r="3"/><circle cx="101" cy="15" r="3"/>
+          <circle cx="70" cy="34" r="3"/><circle cx="78" cy="31" r="3"/><circle cx="90" cy="33" r="3"/><circle cx="95" cy="37" r="3"/><circle cx="102" cy="32" r="3"/><circle cx="110" cy="35" r="3"/><circle cx="118" cy="33" r="3"/>
+          <circle cx="45" cy="54" r="3"/><circle cx="55" cy="51" r="3"/><circle cx="68" cy="53" r="3"/><circle cx="73" cy="57" r="3"/><circle cx="79" cy="52" r="3"/><circle cx="85" cy="55" r="3"/><circle cx="92" cy="51" r="3"/><circle cx="107" cy="55" r="3"/>
+          <circle cx="80" cy="74" r="3"/><circle cx="88" cy="71" r="3"/><circle cx="95" cy="76" r="3"/><circle cx="101" cy="72" r="3"/><circle cx="112" cy="75" r="3"/><circle cx="120" cy="72" r="3"/>
+          <circle cx="65" cy="94" r="3"/><circle cx="73" cy="91" r="3"/><circle cx="80" cy="96" r="3"/><circle cx="86" cy="92" r="3"/><circle cx="98" cy="95" r="3"/><circle cx="105" cy="92" r="3"/><circle cx="113" cy="95" r="3"/>
+        </g>
+        <g class="s-sec">
+          <circle cx="71" cy="10" r="3.4"/><circle cx="93" cy="16" r="3.4"/>
+          <circle cx="84" cy="36" r="3.4"/>
+          <circle cx="62" cy="57" r="3.4"/><circle cx="99" cy="53" r="3.4"/>
+          <circle cx="106" cy="77" r="3.4"/><circle cx="130" cy="73" r="3.4"/>
+          <circle cx="92" cy="91" r="3.4"/>
+        </g>
+      </svg>
+      <h3>Swarm plot</h3>
+      <p>Sprint speed for every player, split by position. One team's players are highlighted.</p>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 160 112" role="img" aria-label="Scatter plot with average lines and highlighted outliers">
+        <line class="k-fg" x1="18" y1="100" x2="154" y2="100" stroke-width="1"/>
+        <line class="k-fg" x1="18" y1="100" x2="18" y2="6" stroke-width="1"/>
+        <line class="k-muted" x1="82" y1="8" x2="82" y2="100" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <line class="k-muted" x1="18" y1="62" x2="154" y2="62" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <g class="s-dot">
+          <circle cx="30" cy="80" r="3"/><circle cx="40" cy="70" r="3"/><circle cx="45" cy="88" r="3"/><circle cx="55" cy="62" r="3"/><circle cx="60" cy="76" r="3"/><circle cx="70" cy="56" r="3"/><circle cx="76" cy="68" r="3"/><circle cx="86" cy="52" r="3"/><circle cx="90" cy="74" r="3"/><circle cx="105" cy="62" r="3"/><circle cx="50" cy="50" r="3"/><circle cx="65" cy="90" r="3"/><circle cx="96" cy="86" r="3"/>
+        </g>
+        <g class="s-acc">
+          <circle cx="100" cy="40" r="3.6"/><circle cx="115" cy="34" r="3.6"/><circle cx="125" cy="56" r="3.6"/><circle cx="136" cy="27" r="3.6"/><circle cx="146" cy="46" r="3.6"/>
+        </g>
+        <text class="s-muted" x="154" y="109" font-size="6.5" text-anchor="end">HI per 90 →</text>
+        <text class="s-muted" x="22" y="12" font-size="6.5">PSV-99</text>
+      </svg>
+      <h3>Scatter plot</h3>
+      <p>Attackers' HI per 90 against PSV-99. Dashed lines show the averages; the fastest and the hardest-working players are highlighted.</p>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 160 112" role="img" aria-label="Radar chart with four physical axes">
+        <g class="s-none k-line" stroke-width="0.8">
+          <polygon points="80,44 94,58 80,72 66,58"/>
+          <polygon points="80,30 108,58 80,86 52,58"/>
+          <polygon points="80,16 122,58 80,100 38,58"/>
+          <line x1="80" y1="16" x2="80" y2="100"/><line x1="38" y1="58" x2="122" y2="58"/>
+        </g>
+        <polygon points="80,22 105,58 80,90 42,58" class="s-acc k-acc" fill-opacity="0.28" stroke-width="1.5"/>
+        <g class="s-muted" font-size="6.5">
+          <text x="80" y="11" text-anchor="middle">High intensity</text>
+          <text x="125" y="60">Speed</text>
+          <text x="80" y="109" text-anchor="middle">Explosivity</text>
+          <text x="35" y="60" text-anchor="end">Volume</text>
+        </g>
+      </svg>
+      <h3>Radar chart</h3>
+      <p>One midfielder's percentile rank against other midfielders on four physical metrics.</p>
+    </div>
+  </div>
+  <p class="note">Sketches show the shape of each chart, not real data. For time-to-sprint the radar flips the ranking, because a lower time is better.</p>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section id="part2">
+  <div class="sec-head">
+    <span class="eyebrow">Part 2</span>
+    <h2>Many metrics, one score</h2>
+    <span class="file">Part2_Multiple_Metrics_and_Z_Scores_Tutorial.ipynb</span>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <p>Metrics use different units. You can't average km/h with sprints per 90. A <strong>Z-score</strong> rescales each one to "how many standard deviations above or below the average player." Once every metric is on that scale, they can be averaged.</p>
+      <p>The notebook keeps only <strong>midfielders</strong> with at least 5 matches. Every score is relative to that group, so you can change the position group in one line.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">A Z-score places a player on the group's curve</span>
+      <svg viewBox="0 0 320 136" role="img" aria-label="Bell curve with a player marked at z equals plus 1.2">
+        <path class="s-soft" d="M20,110 L48,106 L70,97.8 L81,91 L92,81.2 L104,68.5 L115,55.4 L126,42.5 L137,31 L160,20 L183,31 L194,42.5 L205,55.4 L216,68.5 L228,81.2 L239,91 L250,97.8 L272,106 L300,110 Z"/>
+        <polyline class="s-none k-acc" stroke-width="2" points="20,110 48,106 70,97.8 81,91 92,81.2 104,68.5 115,55.4 126,42.5 137,31 160,20 183,31 194,42.5 205,55.4 216,68.5 228,81.2 239,91 250,97.8 272,106 300,110"/>
+        <line class="k-fg" x1="14" y1="110" x2="306" y2="110" stroke-width="1"/>
+        <line class="k-muted" x1="160" y1="20" x2="160" y2="110" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <g class="s-muted" font-size="9" text-anchor="middle">
+          <text x="70" y="124">−2</text><text x="115" y="124">−1</text><text x="160" y="124">0</text><text x="205" y="124">+1</text><text x="250" y="124">+2</text>
+        </g>
+        <g class="k-fg" stroke-width="1">
+          <line x1="70" y1="110" x2="70" y2="114"/><line x1="115" y1="110" x2="115" y2="114"/><line x1="160" y1="110" x2="160" y2="114"/><line x1="205" y1="110" x2="205" y2="114"/><line x1="250" y1="110" x2="250" y2="114"/>
+        </g>
+        <text class="s-muted" x="160" y="14" font-size="8" text-anchor="middle">group average</text>
+        <line class="k-fg" x1="214" y1="66" x2="214" y2="110" stroke-width="1"/>
+        <circle class="s-sec" cx="214" cy="66" r="5"/>
+        <text class="s-fg" x="222" y="58" font-size="9">Player A, z = +1.2</text>
+        <text class="s-muted" x="306" y="134" font-size="8" text-anchor="end">z = (value − mean) / std</text>
+      </svg>
+    </div>
+  </div>
+
+  <h3>How a composite score is built</h3>
+  <div class="flow">
+    <div class="node"><b>Pick related metrics</b><span>e.g. <span class="mono">hi_count_p90</span> and <span class="mono">psv99</span></span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Z-score each one</b><span>(value − mean) / std, within the group</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Average them</b><span>one raw number per player</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Z-score the average</b><span>averaging narrows the spread, so rescale to mean 0, std 1</span></div>
+    <div class="arrow">→</div>
+    <div class="node out"><b>Composite</b><span>0 = average, +1 = one std above</span></div>
+  </div>
+
+  <div class="split">
+    <div class="groups">
+      <div class="group">
+        <h3>Intensity</h3>
+        <span class="tag">higher is better</span>
+        <ul><li>hi_count_p90</li><li>psv99</li></ul>
+      </div>
+      <div class="group">
+        <h3>Volume</h3>
+        <span class="tag">higher is better</span>
+        <ul><li>total_dist_p90</li><li>hi_count_p60_bip</li></ul>
+      </div>
+      <div class="group inv">
+        <h3>Explosivity</h3>
+        <span class="tag">× −1 before averaging</span>
+        <ul><li>time-to-sprint metrics</li></ul>
+      </div>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Worked example: Intensity for Player A (example numbers)</span>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>z of hi_count_p90</td><td class="num">+1.20</td></tr>
+            <tr><td>z of psv99</td><td class="num">+0.40</td></tr>
+            <tr><td>Average of the two</td><td class="num">+0.80</td></tr>
+            <tr><td>Std of everyone's averages</td><td class="num">0.85</td></tr>
+            <tr class="total"><td>Intensity composite (0.80 / 0.85)</td><td class="num">+0.94</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The mean of the averages is 0 here, so only the division changes the number.</p>
+    </div>
+  </div>
+
+  <p>The notebook plots the result three ways: a top-10 bar chart for Intensity, a scatter of <strong>Intensity vs Explosivity</strong>, and a scatter of <strong>Volume vs Intensity</strong> with bubble size showing Explosivity.</p>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section id="part3">
+  <div class="sec-head">
+    <span class="eyebrow">Part 3</span>
+    <h2>Striker archetypes</h2>
+    <span class="file">Part3_Building_Striker_Archetypes_Tutorial.ipynb</span>
+  </div>
+
+  <p>Scouts usually look for a <em>type</em> of player rather than the best player overall. This notebook uses the Part 2 method on physical, off-ball run and passing data together to score each centre forward against three striker roles.</p>
+
+  <div class="merge">
+    <div class="sources">
+      <div class="src"><b>Physical</b><span>physicalaggregates</span></div>
+      <div class="src"><b>Off-ball runs</b><span>obraggregates</span></div>
+      <div class="src"><b>Passing</b><span>passingaggregates</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="join">
+      <b>Inner join and filter</b>
+      <span>Joined on <code>player_id</code>, <code>team_id</code> and <code>position_group</code></span>
+      <span>Kept: Center Forwards with at least 5 matches</span>
+      <span>Rates: per 90 for physical, per 30 min in possession (P30 TIP) for runs and passes</span>
+    </div>
+    <div class="arrow">→</div>
+    <div class="outs">
+      <div class="src"><b>Direct_Composite</b></div>
+      <div class="src"><b>Linkup_Composite</b></div>
+      <div class="src"><b>Target_Composite</b></div>
+    </div>
+  </div>
+
+  <div class="archetypes">
+    <div class="arch">
+      <h3>Direct striker</h3>
+      <p>Runs in behind and attacks space at pace.</p>
+      <ul>
+        <li>HI per 90, PSV-99</li>
+        <li>Runs in behind</li>
+        <li>Runs ahead of the ball</li>
+        <li>Dangerous runs in behind that were received</li>
+      </ul>
+    </div>
+    <div class="arch">
+      <h3>Link-up striker</h3>
+      <p>Drops short and connects play with quick passing.</p>
+      <ul>
+        <li>Runs coming short</li>
+        <li>Quick passes attempted</li>
+        <li>Line-breaking passes attempted</li>
+        <li>Dangerous passes attempted</li>
+      </ul>
+    </div>
+    <div class="arch">
+      <h3>Target man</h3>
+      <p>The outlet in the box for crosses.</p>
+      <ul>
+        <li>Cross-receiver runs</li>
+        <li>Dangerous cross-receiver runs received</li>
+        <li>Cross-receiver runs leading to a shot within 10 s</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <span class="panel-title">Main view: Direct vs Link-Up, bubble size = Target</span>
+      <svg viewBox="0 0 240 170" role="img" aria-label="Scatter of direct versus link-up composites with bubble size for target">
+        <line class="k-fg" x1="26" y1="146" x2="232" y2="146" stroke-width="1"/>
+        <line class="k-fg" x1="26" y1="146" x2="26" y2="8" stroke-width="1"/>
+        <line class="k-muted" x1="120" y1="8" x2="120" y2="146" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <line class="k-muted" x1="26" y1="80" x2="232" y2="80" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <g class="s-dot" fill-opacity="0.85">
+          <circle cx="60" cy="110" r="5"/><circle cx="80" cy="95" r="9"/><circle cx="95" cy="120" r="4"/><circle cx="110" cy="88" r="6"/><circle cx="130" cy="100" r="11"/><circle cx="140" cy="76" r="5"/><circle cx="70" cy="70" r="4"/><circle cx="150" cy="118" r="7"/><circle cx="105" cy="60" r="5"/><circle cx="160" cy="90" r="4"/>
+        </g>
+        <g class="s-acc" fill-opacity="0.9">
+          <circle cx="190" cy="96" r="6"/><circle cx="205" cy="70" r="4"/><circle cx="214" cy="112" r="9"/><circle cx="180" cy="124" r="5"/>
+        </g>
+        <g class="s-sec" fill-opacity="0.9">
+          <circle cx="62" cy="30" r="4"/><circle cx="90" cy="22" r="5"/><circle cx="118" cy="38" r="6"/><circle cx="76" cy="44" r="3.5"/>
+        </g>
+        <text class="s-muted" x="232" y="160" font-size="8" text-anchor="end">Direct →</text>
+        <text class="s-muted" x="30" y="14" font-size="8">Link-Up</text>
+        <g font-size="8"><circle class="s-acc" cx="150" cy="18" r="4"/><text class="s-fg" x="157" y="21">top Direct</text>
+        <circle class="s-sec" cx="150" cy="32" r="4"/><text class="s-fg" x="157" y="35">top Link-Up</text></g>
+      </svg>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Bonus view: ternary mix (end of the notebook)</span>
+      <svg viewBox="0 0 240 170" role="img" aria-label="Ternary triangle with Direct, Link-Up and Target corners">
+        <polygon class="s-none k-muted" points="30,148 210,148 120,24" stroke-width="1"/>
+        <polygon class="s-none k-line" points="75,148 165,148 120,86" stroke-width="0.8"/>
+        <g class="s-dot">
+          <circle cx="90" cy="125" r="4"/><circle cx="110" cy="118" r="4"/><circle cx="130" cy="128" r="4"/><circle cx="120" cy="105" r="4"/><circle cx="100" cy="100" r="4"/><circle cx="140" cy="110" r="4"/><circle cx="125" cy="90" r="4"/><circle cx="150" cy="130" r="4"/>
+        </g>
+        <g class="s-acc"><circle cx="66" cy="136" r="4.5"/><circle cx="78" cy="130" r="4.5"/></g>
+        <g class="s-sec"><circle cx="172" cy="136" r="4.5"/><circle cx="160" cy="126" r="4.5"/></g>
+        <g class="s-fg"><circle cx="120" cy="58" r="4.5"/></g>
+        <g font-size="9" font-weight="500">
+          <text class="s-fg" x="30" y="162" text-anchor="middle">Direct</text>
+          <text class="s-fg" x="210" y="162" text-anchor="middle">Link-Up</text>
+          <text class="s-fg" x="120" y="16" text-anchor="middle">Target</text>
+        </g>
+      </svg>
+      <p class="note">The three composites are converted to shares that add up to 1 (a softmax). A player near a corner is mostly that one type; a player near the centre is a mix. In the notebook, colour shows PSV-99.</p>
+    </div>
+  </div>
+
+  <p>The notebook also draws a top-10 bar chart per archetype and an off-ball run radar for one striker across ten run types. The same steps work for any position: pick your roles, assign metrics to each and run the composite function.</p>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="terms">
+  <div class="sec-head">
+    <span class="eyebrow">Reference</span>
+    <h2>Terms used in the notebooks</h2>
+  </div>
+  <dl class="gloss">
+    <dt>P90</dt><dd>Per 90 minutes played. A total divided by minutes, multiplied by 90.</dd>
+    <dt>P60 BIP</dt><dd>Per 60 minutes of ball in play. Uses only time when the ball is live.</dd>
+    <dt>P30 TIP</dt><dd>Per 30 minutes while the player's team has the ball. Used for runs and passes, which only happen in possession.</dd>
+    <dt>TIP / OTIP</dt><dd>Team in possession / opponent team in possession.</dd>
+    <dt>HI</dt><dd>High-intensity running efforts.</dd>
+    <dt>PSV-99</dt><dd>Speed at the 99th percentile of a player's speed distribution (15–40 km/h). It reflects top speed the player can repeat, and sits a little below their single fastest moment.</dd>
+    <dt>Z-score</dt><dd>Standard deviations above (+) or below (−) the group average.</dd>
+    <dt>Composite</dt><dd>The average of several Z-scores, rescaled so the group has mean 0 and std 1.</dd>
+    <dt>OBR</dt><dd>Off-ball runs: movements made without the ball, such as runs in behind, coming short or cross-receiver runs.</dd>
+  </dl>
+
+  <footer>
+    <p class="note">Data: SkillCorner open data, A-League 2024/25 season aggregates in <code>data/aggregates/</code>. Charts in the notebooks use the <code>skillcornerviz</code> library. Every sketch on this page shows the shape of a chart, and every number is an example.</p>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>

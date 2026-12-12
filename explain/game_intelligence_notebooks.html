@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Intelligence Notebooks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, one section per notebook, text beside a pitch sketch.
+   Pitch green for "team in possession" and highlights, blue for the other team. */
+:root {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --fg: #16201a;
+  --muted: #5a6860;
+  --line: #d4dcd6;
+  --dot: #b9c4bd;
+  --pitch: #e9eee8;
+  --pitch-line: #a9b8ad;
+  --accent: #006d00;
+  --accent-soft: #e2efe0;
+  --bright: #22a83f;
+  --opp: #2a7fc0;
+  --second: #c96f1c;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1512; --surface: #18201b; --fg: #e4ebe6; --muted: #9aa9a0;
+    --line: #2c3a32; --dot: #4a5a50; --pitch: #16231b; --pitch-line: #3c5244;
+    --accent: #49c26a; --accent-soft: #1d3324; --bright: #7be08f; --opp: #5fa8e0;
+    --second: #f0a052; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1512; --surface: #18201b; --fg: #e4ebe6; --muted: #9aa9a0;
+  --line: #2c3a32; --dot: #4a5a50; --pitch: #16231b; --pitch-line: #3c5244;
+  --accent: #49c26a; --accent-soft: #1d3324; --bright: #7be08f; --opp: #5fa8e0;
+  --second: #f0a052; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 72px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); text-transform: uppercase; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 3px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 65ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.note { font-size: 0.82rem; color: var(--muted); }
+
+header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 36px; border-bottom: 2px solid var(--fg); }
+
+/* the three data types */
+.types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 760px) { .types { grid-template-columns: 1fr; } }
+.type { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.type h3 { font-size: 1.3rem; }
+.type .file { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
+.type p { font-size: 0.9rem; }
+.type .row { font-family: var(--mono); font-size: 0.74rem; background: var(--accent-soft); padding: 6px 8px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* map of parts */
+.map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+.map .grp { padding: 14px 16px 14px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.map .grp + .grp { padding-left: 16px; border-left: 1px solid var(--line); }
+.map .grp b { font-family: var(--display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.map .grp a { color: var(--fg); text-decoration: none; font-size: 0.9rem; }
+.map .grp a:hover, .map .grp a:focus-visible { color: var(--accent); text-decoration: underline; }
+.map .grp a span { font-family: var(--mono); color: var(--accent); margin-right: 6px; }
+@media (max-width: 760px) {
+  .map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map .grp:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+
+section { padding-block: 56px 8px; display: flex; flex-direction: column; gap: 24px; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; }
+.sec-head .file { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel-title { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.panel svg { width: 100%; height: auto; display: block; }
+
+/* svg tokens */
+svg text { font-family: var(--mono); }
+.f-fg { fill: var(--fg); } .f-muted { fill: var(--muted); } .f-dot { fill: var(--dot); }
+.f-acc { fill: var(--accent); } .f-bright { fill: var(--bright); } .f-opp { fill: var(--opp); }
+.f-sec { fill: var(--second); } .f-soft { fill: var(--accent-soft); } .f-pitch { fill: var(--pitch); }
+.f-surface { fill: var(--surface); } .f-none { fill: none; }
+.s-pl { stroke: var(--pitch-line); } .s-fg { stroke: var(--fg); } .s-acc { stroke: var(--accent); }
+.s-bright { stroke: var(--bright); } .s-muted { stroke: var(--muted); } .s-opp { stroke: var(--opp); }
+.s-sec { stroke: var(--second); } .s-surface { stroke: var(--surface); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); text-align: right; }
+td.mono { font-family: var(--mono); }
+.agg-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.agg-flow .arrow { font-family: var(--display); font-size: 1.8rem; color: var(--accent); }
+@media (max-width: 560px) { .agg-flow { grid-template-columns: 1fr; } .agg-flow .arrow { transform: rotate(90deg); justify-self: center; line-height: 1; } }
+
+/* context + metric chips */
+.cm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 560px) { .cm { grid-template-columns: 1fr; } }
+.cm div { border-top: 3px solid var(--accent); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cm div.metric { border-top-color: var(--second); }
+.cm b { font-weight: 600; }
+.cm span { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+
+/* phase bars */
+.h2h { display: flex; flex-direction: column; gap: 6px; }
+.h2h .hdr, .h2h .r { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1fr); gap: 8px; align-items: center; }
+.h2h .hdr span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.h2h .hdr span:first-child { text-align: right; }
+.h2h .lbl { font-family: var(--display); font-weight: 600; font-size: 0.95rem; text-align: center; letter-spacing: 0.03em; }
+.h2h .l, .h2h .rr { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.74rem; }
+.h2h .l { justify-content: flex-end; }
+.h2h .bar { height: 12px; border-radius: 2px; }
+.h2h .l .bar { background: var(--accent); }
+.h2h .rr .bar { background: var(--opp); }
+.h2h .sep { border-top: 1px dashed var(--line); margin-block: 4px; }
+
+/* legends */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.legend i.line { width: 18px; height: 3px; border-radius: 0; }
+
+/* steps list */
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 10px; max-width: 65ch; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: 8px; }
+ol.steps li::before { content: counter(s); font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: var(--accent); line-height: 1.2; }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .rules { grid-template-columns: 1fr; } }
+.rule { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; font-size: 0.9rem; min-width: 0; }
+.rule b { display: block; font-weight: 600; }
+
+dl.gloss { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 24px; margin: 0; }
+dl.gloss dt { font-family: var(--mono); font-size: 0.86rem; font-weight: 500; color: var(--accent); }
+dl.gloss dd { margin: 0; font-size: 0.93rem; max-width: 65ch; }
+@media (max-width: 520px) { dl.gloss { grid-template-columns: 1fr; gap: 2px; } dl.gloss dd { margin-bottom: 10px; } }
+
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">SkillCorner open data · match 1886347 · tutorials/02</span>
+  <h1>Game Intelligence Notebooks</h1>
+  <p class="lede">Seven notebooks that work with single-match data: tagged events, phases of play and player tracking. They cover summarising each source, drawing it on a pitch, joining the sources together, and building a new metric.</p>
+
+  <div class="types">
+    <div class="type">
+      <h3>Dynamic events</h3>
+      <span class="file">{id}_dynamic_events.csv</span>
+      <p>One row per tagged action: an off-ball run, a passing option, a possession, a press. Each row has start and end frames and positions.</p>
+      <span class="row">event_id 1_2 · off_ball_run · in_behind · frame 1520 → 1585</span>
+    </div>
+    <div class="type">
+      <h3>Phases of play</h3>
+      <span class="file">{id}_phases_of_play.csv</span>
+      <p>The match split into labelled stretches of time for each team, such as build up, create or finish in possession, and low, medium or high block out of it.</p>
+      <span class="row">build_up · frame 1400 → 1690 · home in possession</span>
+    </div>
+    <div class="type">
+      <h3>Tracking</h3>
+      <span class="file">{id}_tracking_extrapolated.jsonl</span>
+      <p>The x/y position of every player and the ball, 10 times a second, for the whole match.</p>
+      <span class="row">frame 1585 · player 965685 · x 31.2 · y −8.4</span>
+    </div>
+  </div>
+  <p class="note">The rows above are made-up examples of what one record looks like. Positions are in metres, measured from the centre spot (pitch 105 × 68 m).</p>
+
+  <nav class="map" aria-label="Notebooks">
+    <div class="grp"><b>Summarise</b><a href="#p1"><span>1</span>Events → player table</a><a href="#p2"><span>2</span>Phases → team %</a></div>
+    <div class="grp"><b>Draw</b><a href="#p3"><span>3</span>Runs on a pitch</a></div>
+    <div class="grp"><b>Join</b><a href="#p4"><span>4</span>Event + tracking snapshot</a><a href="#p5"><span>5</span>Animated replay</a><a href="#p7"><span>7</span>Team shape by phase</a></div>
+    <div class="grp"><b>Build</b><a href="#p6"><span>6</span>A cutback metric</a></div>
+  </nav>
+</header>
+
+<!-- ============ PART 1 ============ -->
+<section id="p1">
+  <div class="sec-head">
+    <span class="eyebrow">Part 1</span>
+    <h2>From events to player stats</h2>
+    <span class="file">Part1_Aggregating_Dynamic_Events_Tutorial.ipynb</span>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <p>The events file has one row per action. <code>DynamicEventAggregator</code> (in <code>src/features/</code>) groups those rows by player and returns one row per player with a column for every statistic.</p>
+      <p>It has four built-in summaries: <strong>off-ball runs</strong>, <strong>line-breaking passes</strong>, <strong>on-ball engagements</strong> and <strong>pressing</strong>. The off-ball runs summary alone produces about 821 columns, one for each pairing of a filter and a metric.</p>
+      <p>To make your own summary, you give it two things:</p>
+      <div class="cm">
+        <div><b>Context</b><span>which rows count, as a boolean filter</span><span>possessions · phase = finish · separation ≥ 5 m</span></div>
+        <div class="metric"><b>Metric</b><span>what to compute on those rows</span><span>count · avg duration · avg distance covered</span></div>
+      </div>
+      <p class="note">The output has one column per context and metric pair, for example <code>all_possessions_avg_duration</code>.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Many event rows become one row per player (example values)</span>
+      <div class="agg-flow">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>player</th><th>event</th><th>dur</th></tr></thead>
+            <tbody>
+              <tr><td>Player A</td><td class="mono">possession</td><td class="num">2.1</td></tr>
+              <tr><td>Player B</td><td class="mono">possession</td><td class="num">1.4</td></tr>
+              <tr><td>Player A</td><td class="mono">possession</td><td class="num">3.3</td></tr>
+              <tr><td>Player A</td><td class="mono">possession</td><td class="num">0.9</td></tr>
+              <tr><td>Player B</td><td class="mono">possession</td><td class="num">2.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="arrow">→</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>player</th><th>count</th><th>avg dur</th></tr></thead>
+            <tbody>
+              <tr><td>Player A</td><td class="num">3</td><td class="num">2.1</td></tr>
+              <tr><td>Player B</td><td class="num">2</td><td class="num">2.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section id="p2">
+  <div class="sec-head">
+    <span class="eyebrow">Part 2</span>
+    <h2>How each team spent the match</h2>
+    <span class="file">Part2_Data_Aggregating_Phases_of_Play_Tutorial.ipynb</span>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <p><code>PhasesOfPlayAggregator</code> counts each phase for each team and adds up how long it lasted and how it ended, both in and out of possession.</p>
+      <p>The notebook turns each team's phase durations into a <strong>percentage of its total phase time</strong>. It then draws the two teams against each other with <code>plot_head2head</code> and saves the chart as <code>test.png</code>.</p>
+      <p class="note">That is where the untracked <code>test.png</code> in this folder comes from.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Head-to-head of % time per phase (example numbers)</span>
+      <div class="h2h">
+        <div class="hdr"><span>Home</span><span></span><span>Away</span></div>
+        <div class="r"><div class="l">18<div class="bar" style="width:54%"></div></div><div class="lbl">BUILD UP</div><div class="rr"><div class="bar" style="width:42%"></div>14</div></div>
+        <div class="r"><div class="l">12<div class="bar" style="width:36%"></div></div><div class="lbl">CREATE</div><div class="rr"><div class="bar" style="width:30%"></div>10</div></div>
+        <div class="r"><div class="l">6<div class="bar" style="width:18%"></div></div><div class="lbl">FINISH</div><div class="rr"><div class="bar" style="width:15%"></div>5</div></div>
+        <div class="r"><div class="l">9<div class="bar" style="width:27%"></div></div><div class="lbl">TRANSITION</div><div class="rr"><div class="bar" style="width:33%"></div>11</div></div>
+        <div class="sep"></div>
+        <div class="r"><div class="l">14<div class="bar" style="width:42%"></div></div><div class="lbl">LOW BLOCK</div><div class="rr"><div class="bar" style="width:57%"></div>19</div></div>
+        <div class="r"><div class="l">27<div class="bar" style="width:81%"></div></div><div class="lbl">MEDIUM BLOCK</div><div class="rr"><div class="bar" style="width:90%"></div>30</div></div>
+        <div class="r"><div class="l">14<div class="bar" style="width:42%"></div></div><div class="lbl">HIGH BLOCK</div><div class="rr"><div class="bar" style="width:33%"></div>11</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section id="p3">
+  <div class="sec-head">
+    <span class="eyebrow">Part 3</span>
+    <h2>Off-ball runs on a pitch</h2>
+    <span class="file">Part3_Offball_Runs_Pitch_visualization.ipynb</span>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <p>This notebook keeps only the <code>off_ball_run</code> rows for one player and draws each run as an arrow on the attacking half, using <code>mplsoccer</code>.</p>
+      <ul class="plain">
+        <li><strong>Arrow</strong>: from where the run started to where it ended.</li>
+        <li><strong>Colour</strong>: dark by default, green for runs in behind, bright green for high-speed runs (HSR).</li>
+        <li><strong>Dashed line</strong>: the run was received, linked back to where the passer was.</li>
+        <li><strong>Large ring</strong>: the run led to a goal.</li>
+      </ul>
+      <p class="note">You can switch the filter to every run in the match or to one run type.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Run map for one player (sketch)</span>
+      <svg viewBox="0 0 224 180" role="img" aria-label="Half pitch with run arrows">
+        <defs>
+          <marker id="ah-fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="f-fg"/></marker>
+          <marker id="ah-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="f-acc"/></marker>
+          <marker id="ah-br" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="f-bright"/></marker>
+        </defs>
+        <rect class="f-pitch s-pl" x="10" y="10" width="204" height="157.5" stroke-width="1"/>
+        <g class="f-none s-pl" stroke-width="1">
+          <rect x="51.5" y="10" width="121" height="49.5"/>
+          <rect x="85.5" y="10" width="52" height="16.5"/>
+          <path d="M84.5,167.5 A27.5,27.5 0 0 1 139.5,167.5"/>
+          <path d="M95,59.5 A27.5,27.5 0 0 0 129,59.5"/>
+        </g>
+        <circle class="f-pl" cx="112" cy="43" r="1.4" style="fill:var(--pitch-line)"/>
+        <!-- runs -->
+        <line class="s-fg" x1="150" y1="140" x2="160" y2="95" stroke-width="1.6" marker-end="url(#ah-fg)"/>
+        <line class="s-fg" x1="80" y1="120" x2="96" y2="100" stroke-width="1.6" marker-end="url(#ah-fg)"/>
+        <line class="s-acc" x1="128" y1="110" x2="140" y2="50" stroke-width="1.8" marker-end="url(#ah-acc)"/>
+        <line class="s-acc" x1="100" y1="96" x2="118" y2="38" stroke-width="1.8" marker-end="url(#ah-acc)"/>
+        <line class="s-bright" x1="175" y1="120" x2="160" y2="62" stroke-width="2" marker-end="url(#ah-br)"/>
+        <line class="s-fg" x1="66" y1="80" x2="88" y2="56" stroke-width="1.6" marker-end="url(#ah-fg)"/>
+        <!-- received: dashed to passer -->
+        <line class="s-muted" x1="118" y1="38" x2="70" y2="110" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle class="f-muted" cx="70" cy="110" r="2.5"/>
+        <circle class="f-none s-sec" cx="118" cy="38" r="7" stroke-width="1.8"/>
+      </svg>
+      <div class="legend">
+        <span><i class="line" style="background:var(--fg)"></i>other runs</span>
+        <span><i class="line" style="background:var(--accent)"></i>in behind</span>
+        <span><i class="line" style="background:var(--bright)"></i>high speed</span>
+        <span><i style="border:2px solid var(--second)"></i>led to goal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 4 + 5 ============ -->
+<section id="p4">
+  <div class="sec-head">
+    <span class="eyebrow">Parts 4 and 5</span>
+    <h2>Events meet tracking</h2>
+    <span class="file">Part4_Merging_Dynamic_Events_and_Tracking_Data_Tutorial.ipynb · Part5_Animated_2D_Video_From_Tracking_And_Events.ipynb</span>
+  </div>
+  <p>An event row tells you <em>what</em> happened and <em>when</em>, as frame numbers. Tracking tells you where all 22 players were on every frame. The frame number links the two.</p>
+
+  <div class="panel">
+    <span class="panel-title">The join key is the frame number</span>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Timeline showing an event spanning frames, Part 4 takes the last frame, Part 5 takes all frames">
+      <text class="f-muted" x="10" y="20" font-size="11">tracking frames (10 per second)</text>
+      <g class="f-dot">
+        <rect x="10" y="30" width="6" height="22"/><rect x="30" y="30" width="6" height="22"/><rect x="50" y="30" width="6" height="22"/><rect x="70" y="30" width="6" height="22"/><rect x="90" y="30" width="6" height="22"/><rect x="110" y="30" width="6" height="22"/>
+        <rect x="490" y="30" width="6" height="22"/><rect x="510" y="30" width="6" height="22"/><rect x="530" y="30" width="6" height="22"/><rect x="550" y="30" width="6" height="22"/><rect x="570" y="30" width="6" height="22"/><rect x="590" y="30" width="6" height="22"/><rect x="610" y="30" width="6" height="22"/>
+      </g>
+      <g class="f-bright">
+        <rect x="130" y="30" width="6" height="22"/><rect x="150" y="30" width="6" height="22"/><rect x="170" y="30" width="6" height="22"/><rect x="190" y="30" width="6" height="22"/><rect x="210" y="30" width="6" height="22"/><rect x="230" y="30" width="6" height="22"/><rect x="250" y="30" width="6" height="22"/><rect x="270" y="30" width="6" height="22"/><rect x="290" y="30" width="6" height="22"/><rect x="310" y="30" width="6" height="22"/><rect x="330" y="30" width="6" height="22"/><rect x="350" y="30" width="6" height="22"/><rect x="370" y="30" width="6" height="22"/><rect x="390" y="30" width="6" height="22"/><rect x="410" y="30" width="6" height="22"/><rect x="430" y="30" width="6" height="22"/><rect x="450" y="30" width="6" height="22"/>
+      </g>
+      <rect class="f-acc" x="470" y="26" width="6" height="30"/>
+      <rect class="f-soft s-acc" x="130" y="68" width="346" height="24" rx="3" stroke-width="1.2"/>
+      <text class="f-fg" x="303" y="84" font-size="11" text-anchor="middle">one event row: off-ball run, frame_start → frame_end</text>
+      <text class="f-muted" x="133" y="108" font-size="10">frame_start</text>
+      <text class="f-muted" x="476" y="108" font-size="10" text-anchor="end">frame_end</text>
+      <line class="s-acc" x1="473" y1="56" x2="473" y2="122" stroke-width="1.2"/>
+      <text class="f-acc" x="480" y="134" font-size="11" font-weight="500">Part 4: merge on frame_end → one snapshot</text>
+      <line class="s-bright" x1="133" y1="118" x2="460" y2="118" stroke-width="1.2"/>
+      <text class="f-fg" x="133" y="134" font-size="11">Part 5: take every frame in the range → animation</text>
+    </svg>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <h3>Shared preparation</h3>
+      <ol class="steps">
+        <li><span>Load tracking and <code>match.json</code>, and attach each player's team, role and attacking direction for each half.</span></li>
+        <li><span>Work out on every frame whether the player's team has the ball.</span></li>
+        <li><span><strong>Flip coordinates</strong> so the team in possession always attacks the same way. Plays from either half then line up.</span></li>
+        <li><span>Mark each tracked player as the <strong>runner</strong>, the <strong>ball carrier</strong>, or on the team in or out of possession, by comparing IDs with the event row.</span></li>
+      </ol>
+      <p><strong>Part 4</strong> plots single snapshots: a run in behind (<code>1_2</code>) and an underlap (<code>1_102</code>). <strong id="p5">Part 5</strong> animates run <code>1_133</code> with matplotlib's <code>FuncAnimation</code>, with a dashed trail back to where the run started.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Snapshot at frame_end (sketch)</span>
+      <svg viewBox="0 0 230 156" role="img" aria-label="Full pitch snapshot with two teams, the runner and the ball carrier">
+        <rect class="f-pitch s-pl" x="10" y="10" width="210" height="136" stroke-width="1"/>
+        <g class="f-none s-pl" stroke-width="1">
+          <line x1="115" y1="10" x2="115" y2="146"/>
+          <circle cx="115" cy="78" r="18.3"/>
+          <rect x="10" y="37.7" width="33" height="80.6"/>
+          <rect x="187" y="37.7" width="33" height="80.6"/>
+        </g>
+        <!-- defenders (out of possession) -->
+        <g class="f-opp s-surface" stroke-width="1">
+          <circle cx="212" cy="78" r="4.5"/>
+          <circle cx="182" cy="56" r="4.5"/><circle cx="184" cy="84" r="4.5"/><circle cx="180" cy="108" r="4.5"/><circle cx="176" cy="34" r="4.5"/>
+          <circle cx="160" cy="70" r="4.5"/><circle cx="158" cy="96" r="4.5"/><circle cx="150" cy="46" r="4.5"/>
+          <circle cx="138" cy="80" r="4.5"/><circle cx="140" cy="118" r="4.5"/><circle cx="132" cy="56" r="4.5"/>
+        </g>
+        <!-- attackers (in possession) -->
+        <g class="f-acc s-surface" stroke-width="1">
+          <circle cx="22" cy="78" r="4.5"/>
+          <circle cx="78" cy="60" r="4.5"/><circle cx="80" cy="96" r="4.5"/>
+          <circle cx="112" cy="128" r="4.5"/><circle cx="104" cy="30" r="4.5"/>
+          <circle cx="120" cy="100" r="4.5"/><circle cx="146" cy="88" r="4.5"/>
+          <circle cx="170" cy="124" r="4.5"/><circle cx="166" cy="62" r="4.5"/>
+        </g>
+        <!-- runner trail + runner -->
+        <line class="s-bright" x1="150" y1="64" x2="192" y2="66" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <circle class="f-bright" cx="150" cy="64" r="2.5" opacity="0.6"/>
+        <circle class="f-bright s-fg" cx="192" cy="66" r="5.5" stroke-width="1.6"/>
+        <!-- ball carrier + ball -->
+        <circle class="f-sec s-surface" cx="128" cy="96" r="5.5" stroke-width="1"/>
+        <circle class="f-surface s-fg" cx="133" cy="92" r="2.4" stroke-width="1"/>
+      </svg>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>team in possession</span>
+        <span><i style="background:var(--opp)"></i>team out of possession</span>
+        <span><i style="background:var(--bright);border:1.5px solid var(--fg)"></i>runner</span>
+        <span><i style="background:var(--second)"></i>ball carrier</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 6 ============ -->
+<section id="p6">
+  <div class="sec-head">
+    <span class="eyebrow">Part 6</span>
+    <h2>Build your own metric: cutbacks</h2>
+    <span class="file">Part6_BuildYourOwnMetric_Detecting_and_Evaluating_Cutback_Opportunities.ipynb</span>
+  </div>
+  <p>A cutback is a low pass played backwards from near the byline into the area around the penalty spot. This notebook turns that idea into a rule, applies it to <strong>every match</strong> in <code>data/matches/</code>, and summarises the results by player.</p>
+
+  <div class="split">
+    <div class="stack">
+      <div class="rules">
+        <div class="rule"><b>Passer in the delivery zone</b>Within 5.5 m of the goal line (2 m extra allowed beyond it), 9.16–20.16 m from the centre line.</div>
+        <div class="rule"><b>Receiver in the target zone</b>5.5–16.5 m from the goal line, between −9.16 and 20.16 m across.</div>
+        <div class="rule"><b>Played backwards</b>The pass angle is between −160° and −110°.</div>
+        <div class="rule"><b>A real option</b>The teammate was a passing option at the moment of the pass.</div>
+      </div>
+      <p>Passes from the other side of the box are mirrored so one rule covers both sides.</p>
+      <p><strong>Each row is one passing option, not one action.</strong> A carrier with three teammates in the target zone produces three rows. That lets you study the options a player had as well as the ones they chose.</p>
+      <p><code>get_cutback_stats()</code> summarises these rows from the <strong>passer's</strong> side (attempts, completions, shots, goals) or the <strong>receiver's</strong> side (times available, targeted, received). It also gives each count per 30 minutes in possession and applies minimum-minutes and minimum-sample filters.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Cutback zones, drawn to scale (attacking upward)</span>
+      <svg viewBox="0 0 300 140" role="img" aria-label="Penalty area with cutback delivery and target zones">
+        <rect class="f-pitch" x="14" y="16" width="272" height="116"/>
+        <!-- target zone -->
+        <rect class="f-acc" x="113.4" y="38" width="117.2" height="44" opacity="0.35"/>
+        <!-- delivery zone (with 2m margin beyond line) -->
+        <rect class="f-bright" x="186.6" y="8" width="44" height="30" opacity="0.4"/>
+        <!-- mirrored delivery zone -->
+        <rect class="f-none s-muted" x="69.4" y="8" width="44" height="30" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <g class="f-none s-pl" stroke-width="1">
+          <line x1="14" y1="16" x2="286" y2="16"/>
+          <line x1="14" y1="16" x2="14" y2="132"/><line x1="286" y1="16" x2="286" y2="132"/>
+          <rect x="69.4" y="16" width="161.2" height="66"/>
+          <rect x="113.4" y="16" width="73.2" height="22"/>
+          <path d="M125,82 A36.6,36.6 0 0 0 175,82"/>
+        </g>
+        <rect class="f-fg" x="135.4" y="11" width="29.2" height="5"/>
+        <circle style="fill:var(--pitch-line)" cx="150" cy="60" r="1.6"/>
+        <!-- example cutback -->
+        <defs><marker id="ah-cb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" class="f-fg"/></marker></defs>
+        <circle class="f-sec" cx="210" cy="24" r="4.5"/>
+        <circle class="f-acc s-surface" cx="152" cy="66" r="4.5" stroke-width="1"/>
+        <line class="s-fg" x1="206" y1="27.5" x2="157" y2="62.5" stroke-width="1.6" marker-end="url(#ah-cb)"/>
+        <text class="f-muted" x="238" y="30" font-size="8">delivery</text>
+        <text class="f-muted" x="238" y="62" font-size="8">target zone</text>
+        <text class="f-muted" x="91" y="48" font-size="7.5" text-anchor="middle">mirrored</text>
+      </svg>
+      <p class="note">Scale: 4 px per metre. The bright box is where the passer must be, and the shaded box is where the receiver must be. The dashed outline is the same delivery zone mirrored to the other side.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 7 ============ -->
+<section id="p7">
+  <div class="sec-head">
+    <span class="eyebrow">Part 7</span>
+    <h2>Team shape by phase</h2>
+    <span class="file">Part7_Pitch_Maps_Tracking_by_Phase_Tutorial.ipynb</span>
+  </div>
+  <div class="split">
+    <div class="stack">
+      <ol class="steps">
+        <li><span>Flip tracking coordinates so each team attacks the same way in both halves.</span></li>
+        <li><span>Give every tracking frame its phase by finding which phase's <code>frame_start</code>–<code>frame_end</code> range contains it, using pandas <code>IntervalIndex</code>.</span></li>
+        <li><span>Average each player's x/y <strong>within each phase</strong>.</span></li>
+        <li><span>Plot one pitch per phase (build up, create, finish, low, medium and high block) with a convex hull around the outfield players.</span></li>
+      </ol>
+      <ul class="plain">
+        <li><strong>Width</strong>: distance between the widest players across the pitch.</li>
+        <li><strong>Depth</strong>: distance from the deepest outfield player to the most advanced one.</li>
+        <li><strong>Height</strong>: distance from the team's own goal line to its deepest outfield player.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Average positions in build up (sketch)</span>
+      <svg viewBox="0 0 230 172" role="img" aria-label="Pitch with average positions, convex hull and width, depth and height lines">
+        <rect class="f-pitch s-pl" x="10" y="10" width="210" height="136" stroke-width="1"/>
+        <g class="f-none s-pl" stroke-width="1">
+          <line x1="115" y1="10" x2="115" y2="146"/>
+          <circle cx="115" cy="78" r="18.3"/>
+          <rect x="10" y="37.7" width="33" height="80.6"/>
+          <rect x="187" y="37.7" width="33" height="80.6"/>
+        </g>
+        <polygon class="f-acc s-acc" points="51,96 65,134 119,126 127,76 121,34 67,24 53,60" fill-opacity="0.18" stroke-width="1" stroke-dasharray="4 3"/>
+        <g class="s-muted" stroke-width="0.8" stroke-dasharray="3 3">
+          <line x1="51" y1="10" x2="51" y2="146"/>
+          <line x1="127" y1="10" x2="127" y2="146"/>
+          <line x1="10" y1="24" x2="220" y2="24"/>
+          <line x1="10" y1="134" x2="220" y2="134"/>
+        </g>
+        <g class="f-acc s-surface" stroke-width="1">
+          <circle cx="51" cy="96" r="5"/><circle cx="53" cy="60" r="5"/><circle cx="65" cy="134" r="5"/><circle cx="67" cy="24" r="5"/>
+          <circle cx="79" cy="78" r="5"/><circle cx="95" cy="102" r="5"/><circle cx="97" cy="52" r="5"/>
+          <circle cx="119" cy="126" r="5"/><circle cx="121" cy="34" r="5"/><circle cx="127" cy="76" r="5"/>
+        </g>
+        <circle class="f-dot s-surface" cx="19" cy="78" r="5" stroke-width="1"/>
+        <g font-size="8" font-weight="500" class="f-fg">
+          <text x="30.5" y="160" text-anchor="middle">Height 20 m</text>
+          <text x="89" y="160" text-anchor="middle">Depth 38 m</text>
+          <text x="226" y="82" text-anchor="middle" transform="rotate(90 226 82)">Width 55 m</text>
+        </g>
+        <text class="f-muted" x="220" y="170" font-size="7" text-anchor="end">attacking →</text>
+      </svg>
+      <p class="note">Positions and distances are example values. The grey dot is the goalkeeper, who is left out of the hull and the measurements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="terms">
+  <div class="sec-head">
+    <span class="eyebrow">Reference</span>
+    <h2>Terms used in the notebooks</h2>
+  </div>
+  <dl class="gloss">
+    <dt>frame</dt><dd>One tracking snapshot, taken 10 times a second. Events and phases use frame numbers to say when they happened.</dd>
+    <dt>dynamic event</dt><dd>A tagged action in a match: off-ball run, player possession, passing option, on-ball or pressing engagement.</dd>
+    <dt>phase of play</dt><dd>A stretch of time labelled by what the team is doing. In possession: build up, create, finish, transition. Out of possession: low, medium or high block.</dd>
+    <dt>TIP</dt><dd>Team in possession. "Per 30 TIP" means per 30 minutes while the player's team has the ball.</dd>
+    <dt>HSR</dt><dd>High-speed running. Speed bands go running, then HSR, then sprint.</dd>
+    <dt>passing option</dt><dd>A teammate who could have received the ball at a given moment, whether or not they were picked.</dd>
+    <dt>convex hull</dt><dd>The smallest shape that encloses all outfield players' positions.</dd>
+  </dl>
+
+  <footer>
+    <p class="note">Data: SkillCorner open data in <code>data/matches/</code>. Every notebook uses match 1886347 except Part 6, which runs over all matches. Pitch sketches show the shape of each chart and every number on this page is an example, except the cutback zone sizes, which match the notebook.</p>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking Basics Notebooks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column; each step of the pipeline gets text beside a sketch.
+   Pitch green for the team in possession, blue for out of possession. */
+:root {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --fg: #16201a;
+  --muted: #5a6860;
+  --line: #d4dcd6;
+  --dot: #b9c4bd;
+  --pitch: #e9eee8;
+  --pitch-line: #a9b8ad;
+  --accent: #006d00;
+  --accent-soft: #e2efe0;
+  --bright: #22a83f;
+  --opp: #2a7fc0;
+  --second: #c96f1c;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1512; --surface: #18201b; --fg: #e4ebe6; --muted: #9aa9a0;
+    --line: #2c3a32; --dot: #4a5a50; --pitch: #16231b; --pitch-line: #3c5244;
+    --accent: #49c26a; --accent-soft: #1d3324; --bright: #7be08f; --opp: #5fa8e0;
+    --second: #f0a052; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1512; --surface: #18201b; --fg: #e4ebe6; --muted: #9aa9a0;
+  --line: #2c3a32; --dot: #4a5a50; --pitch: #16231b; --pitch-line: #3c5244;
+  --accent: #49c26a; --accent-soft: #1d3324; --bright: #7be08f; --opp: #5fa8e0;
+  --second: #f0a052; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 72px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); text-transform: uppercase; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 3px; overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 65ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.note { font-size: 0.82rem; color: var(--muted); }
+
+header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 36px; border-bottom: 2px solid var(--fg); }
+
+.two-nb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+@media (max-width: 700px) { .two-nb { grid-template-columns: 1fr; } }
+.nb { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.nb h3 { font-size: 1.3rem; }
+.nb .file { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
+.nb p { font-size: 0.92rem; }
+.nb a { color: var(--accent); }
+
+section { padding-block: 56px 8px; display: flex; flex-direction: column; gap: 24px; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; }
+.sec-head .file { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel-title { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.panel svg { width: 100%; height: auto; display: block; }
+
+.step-label { display: flex; align-items: baseline; gap: 10px; }
+.step-label .n { font-family: var(--display); font-weight: 700; font-size: 2rem; color: var(--accent); line-height: 1; }
+
+svg text { font-family: var(--mono); }
+.f-fg { fill: var(--fg); } .f-muted { fill: var(--muted); } .f-dot { fill: var(--dot); }
+.f-acc { fill: var(--accent); } .f-bright { fill: var(--bright); } .f-opp { fill: var(--opp); }
+.f-sec { fill: var(--second); } .f-pitch { fill: var(--pitch); } .f-none { fill: none; } .f-pl { fill: var(--pitch-line); }
+.s-pl { stroke: var(--pitch-line); } .s-fg { stroke: var(--fg); } .s-acc { stroke: var(--accent); }
+.s-muted { stroke: var(--muted); } .s-surface { stroke: var(--surface); } .s-sec { stroke: var(--second); }
+
+pre.json { margin: 0; font-family: var(--mono); font-size: 0.74rem; line-height: 1.5; background: var(--accent-soft); padding: 12px; border-radius: 4px; overflow-x: auto; white-space: pre; }
+pre.json .k { color: var(--accent); }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 500; }
+td { font-family: var(--mono); }
+td.num { text-align: right; }
+th.added, td.added { background: var(--accent-soft); }
+.down { font-family: var(--display); font-size: 1.6rem; color: var(--accent); text-align: center; line-height: 1; }
+
+.chain { display: flex; flex-direction: column; gap: 0; }
+.chain .link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.chain .link:last-child { border-bottom: 0; }
+.chain code { font-size: 0.8rem; }
+.chain span { font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 600px) { .chain .link { grid-template-columns: 1fr; gap: 4px; } }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 600px) { .tools { grid-template-columns: 1fr; } }
+.tools div { border-top: 3px solid var(--accent); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.tools b { font-weight: 600; }
+.tools span { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+dl.gloss { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 24px; margin: 0; }
+dl.gloss dt { font-family: var(--mono); font-size: 0.86rem; font-weight: 500; color: var(--accent); }
+dl.gloss dd { margin: 0; font-size: 0.93rem; max-width: 65ch; }
+@media (max-width: 520px) { dl.gloss { grid-template-columns: 1fr; gap: 2px; } dl.gloss dd { margin-bottom: 10px; } }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">SkillCorner open data · match 1886347 · tutorials/03</span>
+  <h1>Tracking Basics Notebooks</h1>
+  <p class="lede">Two ways to load raw tracking data for one match: by hand with pandas, or with the Kloppy library. Both end up with a table of player positions you can plot.</p>
+  <div class="two-nb">
+    <div class="nb">
+      <h3>By hand with pandas</h3>
+      <span class="file">Open_Data_Tracking_Tutorial.ipynb</span>
+      <p>Flattens the raw tracking file, joins player details, normalises attacking direction, and plots each player's average position in and out of possession.</p>
+      <a href="#pandas">Go to section</a>
+    </div>
+    <div class="nb">
+      <h3>With Kloppy</h3>
+      <span class="file">Open_Data_Getting_Started_with_Tracking_and_Kloppy_Tutorial.ipynb</span>
+      <p>Does the loading, re-orienting and filtering in a few lines using Kloppy, a standard open-source library for football data.</p>
+      <a href="#kloppy">Go to section</a>
+    </div>
+  </div>
+</header>
+
+<section id="pandas">
+  <div class="sec-head">
+    <span class="eyebrow">Notebook 1</span>
+    <h2>Tracking by hand</h2>
+    <span class="file">Open_Data_Tracking_Tutorial.ipynb</span>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <div class="step-label"><span class="n">1</span><h3>Flatten the tracking file</h3></div>
+      <p>The file <code>{id}_tracking_extrapolated.jsonl</code> has one JSON line per frame, 10 frames a second. Each line holds the ball, who has possession, and a list of players with their x/y.</p>
+      <p><code>pd.json_normalize</code> turns this into <strong>one row per player per frame</strong>. The frame-level fields (frame, period, possession, ball position) are copied onto every player row.</p>
+      <p class="note">"Extrapolated" means positions are estimated for players off camera too. <code>is_detected</code> says whether the player was actually visible in that frame.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">One frame in, many rows out (values simplified)</span>
+<pre class="json">{<span class="k">"frame"</span>: 1585, <span class="k">"period"</span>: 1,
+ <span class="k">"ball_data"</span>: {"x": 30.1, "y": -6.2, "z": 0.1},
+ <span class="k">"possession"</span>: {"group": "home team"},
+ <span class="k">"player_data"</span>: [
+   {"player_id": 965685, "x": 31.2, "y": -8.4, "is_detected": true},
+   {"player_id": 51009,  "x": -39.6, "y": -0.1, "is_detected": false},
+   … 20 more ]}</pre>
+      <div class="down">↓</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>frame</th><th>player_id</th><th>x</th><th>y</th><th>ball_x</th><th>possession_group</th></tr></thead>
+          <tbody>
+            <tr><td>1585</td><td>965685</td><td class="num">31.2</td><td class="num">−8.4</td><td class="num">30.1</td><td>home team</td></tr>
+            <tr><td>1585</td><td>51009</td><td class="num">−39.6</td><td class="num">−0.1</td><td class="num">30.1</td><td>home team</td></tr>
+            <tr><td>…</td><td>…</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <div class="step-label"><span class="n">2</span><h3>Join player details</h3></div>
+      <p>Tracking rows only carry a <code>player_id</code>. The match file <code>{id}_match.json</code> supplies the rest. The notebook flattens its <code>players</code> list and adds:</p>
+      <ul class="plain">
+        <li>name, shirt number, team, role and position group</li>
+        <li>home or away, and minutes played (from start and end time)</li>
+        <li>which way the player attacks in <strong>each half</strong>, taken from <code>home_team_side</code></li>
+      </ul>
+      <p>Players who never came on are dropped. The table is then merged with tracking on <code>player_id</code>.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Columns added by the merge (example)</span>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>frame</th><th>player_id</th><th>x</th><th class="added">number</th><th class="added">team_name</th><th class="added">role</th><th class="added">dir 1st half</th></tr></thead>
+          <tbody>
+            <tr><td>1585</td><td>965685</td><td class="num">31.2</td><td class="added">9</td><td class="added">Home FC</td><td class="added">CF</td><td class="added">left_to_right</td></tr>
+            <tr><td>1585</td><td>51009</td><td class="num">−39.6</td><td class="added">1</td><td class="added">Away FC</td><td class="added">GK</td><td class="added">right_to_left</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Shaded columns come from <code>match.json</code>. Team names here are placeholders.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <div class="step-label"><span class="n">3</span><h3>Make every team attack left to right</h3></div>
+      <p>Teams swap ends at half time. If you average a player's raw x/y over the match, a striker ends up near the centre spot. So whenever a player is attacking right to left, the notebook flips the sign of both x and y. That turns the pitch 180° around the centre spot.</p>
+      <p>Frames where nobody has possession are dropped. Each remaining row is tagged <strong>IP</strong> (the player's team has the ball) or <strong>OOP</strong> (it doesn't).</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Flip: (x, y) → (−x, −y) when attacking right to left</span>
+      <svg viewBox="0 0 330 120" role="img" aria-label="Second half positions rotated 180 degrees so the team attacks left to right">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" class="f-acc"/></marker>
+          <marker id="ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" class="f-muted"/></marker>
+        </defs>
+        <!-- 2nd half raw -->
+        <rect class="f-pitch s-pl" x="10" y="20" width="126" height="82" stroke-width="1"/>
+        <line class="s-pl" x1="73" y1="20" x2="73" y2="102" stroke-width="1"/>
+        <line class="s-acc" x1="120" y1="12" x2="26" y2="12" stroke-width="1.6" marker-end="url(#ah)"/>
+        <circle class="f-acc s-surface" cx="40" cy="44" r="5" stroke-width="1"/>
+        <text class="f-fg" x="40" y="62" font-size="8" text-anchor="middle">(−20, 15)</text>
+        <text class="f-muted" x="73" y="116" font-size="8.5" text-anchor="middle">2nd half, raw</text>
+        <!-- arrow between -->
+        <line class="s-muted" x1="146" y1="61" x2="182" y2="61" stroke-width="1.2" marker-end="url(#ahm)"/>
+        <text class="f-muted" x="164" y="54" font-size="7.5" text-anchor="middle">flip</text>
+        <!-- flipped -->
+        <rect class="f-pitch s-pl" x="194" y="20" width="126" height="82" stroke-width="1"/>
+        <line class="s-pl" x1="257" y1="20" x2="257" y2="102" stroke-width="1"/>
+        <line class="s-acc" x1="210" y1="12" x2="304" y2="12" stroke-width="1.6" marker-end="url(#ah)"/>
+        <circle class="f-acc s-surface" cx="290" cy="78" r="5" stroke-width="1"/>
+        <text class="f-fg" x="290" y="70" font-size="8" text-anchor="middle">(20, −15)</text>
+        <text class="f-muted" x="257" y="116" font-size="8.5" text-anchor="middle">after flip</text>
+      </svg>
+      <p class="note">The same player, as an example. After the flip their position lines up with where they played in the first half.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="stack">
+      <div class="step-label"><span class="n">4</span><h3>Average positions and plot</h3></div>
+      <p>The notebook groups by player and IP/OOP, takes the mean x and y, and draws the team on a dark <code>mplsoccer</code> pitch with shirt numbers. You switch between <code>possession = "IP"</code> and <code>"OOP"</code> to see the shape with and without the ball.</p>
+      <p>A second plot keeps only <strong>starters</strong> (players whose start time is 00:00:00), so substitutes don't crowd the picture.</p>
+      <p class="note">The two plots are saved as <code>my_visualised_tracking_data.png</code> and <code>my_visualised_tracking_data_starters.png</code>. Those are the untracked PNGs in the 03 folder.</p>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Average positions, one team (sketch)</span>
+      <svg viewBox="0 0 470 168" role="img" aria-label="Two pitches comparing in possession and out of possession average positions">
+        <g>
+          <rect class="f-pitch s-pl" x="10" y="10" width="210" height="136" stroke-width="1"/>
+          <g class="f-none s-pl" stroke-width="1"><line x1="115" y1="10" x2="115" y2="146"/><circle cx="115" cy="78" r="18.3"/><rect x="10" y="37.7" width="33" height="80.6"/><rect x="187" y="37.7" width="33" height="80.6"/></g>
+          <g class="f-acc s-surface" stroke-width="1">
+            <circle cx="19" cy="78" r="6"/><circle cx="71" cy="96" r="6"/><circle cx="73" cy="60" r="6"/><circle cx="95" cy="132" r="6"/><circle cx="97" cy="26" r="6"/>
+            <circle cx="105" cy="78" r="6"/><circle cx="125" cy="104" r="6"/><circle cx="127" cy="50" r="6"/><circle cx="155" cy="124" r="6"/><circle cx="157" cy="32" r="6"/><circle cx="165" cy="76" r="6"/>
+          </g>
+          <text class="f-fg" x="115" y="162" font-size="9" text-anchor="middle" font-weight="500">IP: high and wide</text>
+        </g>
+        <g transform="translate(240 0)">
+          <rect class="f-pitch s-pl" x="10" y="10" width="210" height="136" stroke-width="1"/>
+          <g class="f-none s-pl" stroke-width="1"><line x1="115" y1="10" x2="115" y2="146"/><circle cx="115" cy="78" r="18.3"/><rect x="10" y="37.7" width="33" height="80.6"/><rect x="187" y="37.7" width="33" height="80.6"/></g>
+          <g class="f-opp s-surface" stroke-width="1">
+            <circle cx="19" cy="78" r="6"/><circle cx="54" cy="42" r="6"/><circle cx="50" cy="66" r="6"/><circle cx="50" cy="90" r="6"/><circle cx="54" cy="114" r="6"/>
+            <circle cx="82" cy="48" r="6"/><circle cx="78" cy="70" r="6"/><circle cx="78" cy="90" r="6"/><circle cx="82" cy="110" r="6"/><circle cx="108" cy="66" r="6"/><circle cx="112" cy="92" r="6"/>
+          </g>
+          <text class="f-fg" x="115" y="162" font-size="9" text-anchor="middle" font-weight="500">OOP: deep and compact</text>
+        </g>
+      </svg>
+      <p class="note">Shapes are examples. The notebook draws one team at a time and labels each dot with the shirt number.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kloppy">
+  <div class="sec-head">
+    <span class="eyebrow">Notebook 2</span>
+    <h2>The same job with Kloppy</h2>
+    <span class="file">Open_Data_Getting_Started_with_Tracking_and_Kloppy_Tutorial.ipynb</span>
+  </div>
+  <p>Kloppy, from the PySport community, loads tracking and event data from many providers into one standard format. It can load this repository's open data straight from GitHub by match ID. Each step below replaces part of the pandas notebook.</p>
+  <div class="split">
+    <div class="chain">
+      <div class="link"><code>skillcorner.load_open_data(match_id=1886347)</code><span>Load the match. Optional: <code>sample_rate=1/2</code> halves 10 fps to 5 fps, and <code>limit=100</code> loads only the first 100 frames.</span></div>
+      <div class="link"><code>.transform(to_orientation="STATIC_HOME_AWAY")</code><span>The home team attacks left to right in both halves. This replaces the manual flip.</span></div>
+      <div class="link"><code>.filter(lambda f: f.period.id == 1)</code><span>Keep only first-half frames.</span></div>
+      <div class="link"><code>.to_df(engine="polars")</code><span>Export to a Polars DataFrame, or use <code>"pandas"</code>.</span></div>
+      <div class="link"><code>dataset.metadata.teams</code><span>Player names, shirt numbers and starting positions without parsing <code>match.json</code> yourself.</span></div>
+    </div>
+    <div class="panel">
+      <span class="panel-title">Which notebook does what</span>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>pandas notebook</th><th>Kloppy</th></tr></thead>
+          <tbody>
+            <tr><td>Read file</td><td>read_json + json_normalize</td><td>load_open_data</td></tr>
+            <tr><td>Player info</td><td>parse match.json</td><td>metadata.teams</td></tr>
+            <tr><td>Direction</td><td>np.where flip</td><td>transform(...)</td></tr>
+            <tr><td>Subset</td><td>boolean filters</td><td>filter(...)</td></tr>
+            <tr><td>Plot</td><td>mplsoccer</td><td>not covered</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Needs <code>kloppy&gt;=3.18.0</code> and Python 3.11 or newer, according to the notebook.</p>
+    </div>
+  </div>
+
+  <h3>Open-source tools the notebook points to</h3>
+  <div class="tools">
+    <div><b>Plotting</b><span>mplsoccer · d3-soccer · Kloppy plotting examples</span></div>
+    <div><b>Tracking analysis</b><span>floodlight · databallpy · Friends of Tracking · KAIST (Hyunsung Kim) and others</span></div>
+  </div>
+  <p class="note">The notebook asks Analytics Cup entrants to build on these tools rather than rebuild them.</p>
+</section>
+
+<section id="terms">
+  <div class="sec-head">
+    <span class="eyebrow">Reference</span>
+    <h2>Terms used in the notebooks</h2>
+  </div>
+  <dl class="gloss">
+    <dt>frame</dt><dd>One snapshot of every position. SkillCorner tracking is 10 frames per second.</dd>
+    <dt>coordinates</dt><dd>Metres from the centre spot. x runs along the pitch (±52.5) and y across it (±34).</dd>
+    <dt>extrapolated</dt><dd>Includes estimated positions for players outside the camera view. <code>is_detected</code> marks the ones actually seen.</dd>
+    <dt>IP / OOP</dt><dd>In possession / out of possession, from the point of view of the player's team.</dd>
+    <dt>possession_group</dt><dd>Which team has the ball on that frame: "home team", "away team", or empty.</dd>
+    <dt>home_team_side</dt><dd>Which way the home team attacks in each half. The notebook uses it to work out each player's direction.</dd>
+  </dl>
+  <footer>
+    <p class="note">Data: SkillCorner open data, <code>data/matches/1886347/</code>. Sketches and table rows are examples that show the shape of the data, not real values.</p>
+  </footer>
+</section>
+
+</div>
+</body>
+</html>
