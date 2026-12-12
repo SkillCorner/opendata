@@ -1,3 +1,19 @@
+# SkillCorner Open Data — Explorer Fork
+
+> Fork of [`SkillCorner/opendata`](https://github.com/SkillCorner/opendata) adding interactive exploration tools, notebook explainers, and a `uv` Python environment on top of the 20 A-League 2024/25 matches.
+
+### Added in this fork
+
+* **[Touchline (`touchline-app/`)](touchline-app/README.md)** — Zero-dependency local Node.js (>=18) browser app for 2D match replay with estimated player speed vectors, reconstructed event timelines, customizable match pulse panels (xThreat, EPV, phases, runs, pressing, team shape), and season player comparisons.
+  ```bash
+  cd touchline-app && npm start
+  ```
+* **[Interactive Data Dashboard (`viz_tools/data_dashboard.html`)](viz_tools/data_dashboard.html)** — D3.js season overview, player profile viewer, and match event/phase explorer.
+* **[Notebook Guides (`explain/`)](explain/)** — Standalone HTML summaries for the Getting Started, Game Intelligence, Tracking Basics, and Visualization notebooks.
+* **`uv` Python environment** — [`pyproject.toml`](pyproject.toml) and [`uv.lock`](uv.lock) for running the tutorial notebooks (`uv sync`).
+
+---
+
 # SkillCorner Open Data
 
 ## About this repo
