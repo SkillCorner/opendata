@@ -1,0 +1,1283 @@
+{
+  "provider": "Ultimate A-League",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved": "2026-10-22",
+  "matches": {
+    "1874553": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2917",
+      "title": "Brisbane Roar vs Adelaide United. Round 5, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "6",
+          "name": "Keegan Jelacic",
+          "playerId": 560986,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "22",
+          "name": "Ben Warland",
+          "playerId": 51050,
+          "teamId": 1802
+        },
+        {
+          "type": "Goal",
+          "minute": "33",
+          "name": "Stefan Mauk",
+          "playerId": 50959,
+          "teamId": 866
+        },
+        {
+          "type": "Penalty",
+          "minute": "43",
+          "name": "Jay O'Shea",
+          "playerId": 51002,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Panagiotis Kikianis",
+          "playerId": 809759,
+          "teamId": 866
+        },
+        {
+          "type": "Goal",
+          "minute": "46",
+          "name": "Zach Clough",
+          "playerId": 42513,
+          "teamId": 866
+        },
+        {
+          "type": "Goal",
+          "minute": "62",
+          "name": "Archie Goodwin",
+          "playerId": 51686,
+          "teamId": 866
+        }
+      ],
+      "date": "2024-11-23",
+      "homeTeamId": 1802,
+      "awayTeamId": 866,
+      "finalScore": [
+        2,
+        3
+      ]
+    },
+    "1886347": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2922",
+      "title": "Auckland FC vs Newcastle Jets. Round 6, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "23",
+          "name": "Callum Timmins",
+          "playerId": 50978,
+          "teamId": 1805
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "58",
+          "name": "Logan Rogerson",
+          "playerId": 133501,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "61",
+          "name": "Dane Ingham",
+          "playerId": 50983,
+          "teamId": 1805
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "64",
+          "name": "Aleksandar Susnjar",
+          "playerId": 51649,
+          "teamId": 1805
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "69",
+          "name": "Nando Pijnaker",
+          "playerId": 33697,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "84",
+          "name": "Neyder Moreno",
+          "playerId": 43829,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "89",
+          "name": "Francis de Vries",
+          "playerId": 133498,
+          "teamId": 4177
+        }
+      ],
+      "date": "2024-11-30",
+      "homeTeamId": 4177,
+      "awayTeamId": 1805,
+      "finalScore": [
+        2,
+        0
+      ]
+    },
+    "1899585": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2927",
+      "title": "Auckland FC vs Wellington Phoenix. Round 7, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "17",
+          "name": "Hideki Ishige",
+          "playerId": 26969,
+          "teamId": 867
+        },
+        {
+          "type": "Own Goal",
+          "minute": "31",
+          "name": "Isaac Hughes",
+          "playerId": 698137,
+          "teamId": 867
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "43",
+          "name": "Sam Sutton",
+          "playerId": 51028,
+          "teamId": 867
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "50",
+          "name": "Paulo Retre",
+          "playerId": 51046,
+          "teamId": 867
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "53",
+          "name": "Cameron Howieson",
+          "playerId": 133495,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "67",
+          "name": "Kosta Barbarouses",
+          "playerId": 23909,
+          "teamId": 867
+        },
+        {
+          "type": "Goal",
+          "minute": "70",
+          "name": "Nando Pijnaker",
+          "playerId": 33697,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "78",
+          "name": "Alex Rufer",
+          "playerId": 51015,
+          "teamId": 867
+        },
+        {
+          "type": "Goal",
+          "minute": "82",
+          "name": "Kosta Barbarouses",
+          "playerId": 23909,
+          "teamId": 867
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "88",
+          "name": "Giancarlo Italiano (N.O.F)",
+          "staff": true,
+          "teamId": 867
+        }
+      ],
+      "date": "2024-12-07",
+      "homeTeamId": 4177,
+      "awayTeamId": 867,
+      "finalScore": [
+        2,
+        1
+      ]
+    },
+    "1925299": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2940",
+      "title": "Brisbane Roar vs Perth Glory. Round 9, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "38",
+          "name": "Abdelelah Faisal",
+          "playerId": 966114,
+          "teamId": 871
+        },
+        {
+          "type": "Goal",
+          "minute": "69",
+          "name": "David Williams",
+          "playerId": 560984,
+          "teamId": 871
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "76",
+          "name": "Riley Warland",
+          "playerId": 50982,
+          "teamId": 871
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Jarrod Carluccio",
+          "playerId": 795533,
+          "teamId": 871
+        }
+      ],
+      "date": "2024-12-21",
+      "homeTeamId": 1802,
+      "awayTeamId": 871,
+      "finalScore": [
+        0,
+        1
+      ]
+    },
+    "1927964": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2942",
+      "title": "Western Sydney Wanderers vs Wellington Phoenix. Round 9, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "1",
+          "name": "Zachary Sapsford",
+          "playerId": 795526,
+          "teamId": 2902
+        },
+        {
+          "type": "Goal",
+          "minute": "10",
+          "name": "Bozhidar Kraev",
+          "playerId": 13542,
+          "teamId": 2902
+        },
+        {
+          "type": "Goal",
+          "minute": "59",
+          "name": "Hideki Ishige",
+          "playerId": 26969,
+          "teamId": 867
+        },
+        {
+          "type": "Goal",
+          "minute": "66",
+          "name": "Marcus Antonsson",
+          "playerId": 13567,
+          "teamId": 2902
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Dylan Scicluna",
+          "playerId": 795524,
+          "teamId": 2902
+        }
+      ],
+      "date": "2024-12-22",
+      "homeTeamId": 2902,
+      "awayTeamId": 867,
+      "finalScore": [
+        4,
+        1
+      ]
+    },
+    "1953632": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2950",
+      "title": "Central Coast Mariners vs Melbourne City. Round 11, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "32",
+          "name": "Trent Sainsbury",
+          "playerId": 10549,
+          "teamId": 870
+        },
+        {
+          "type": "Goal",
+          "minute": "33",
+          "name": "Samuel Souprayen",
+          "playerId": 9520,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "67",
+          "name": "Kai Trewin",
+          "playerId": 50992,
+          "teamId": 2380
+        },
+        {
+          "type": "Goal",
+          "minute": "68",
+          "name": "Nathan Paull",
+          "playerId": 795511,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "86",
+          "name": "Christian Theoharous",
+          "playerId": 795509,
+          "teamId": 870
+        }
+      ],
+      "date": "2024-12-31",
+      "homeTeamId": 870,
+      "awayTeamId": 2380,
+      "finalScore": [
+        1,
+        1
+      ]
+    },
+    "1959846": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2962",
+      "title": "Melbourne Victory vs Western United. Round 13, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "9",
+          "name": "Brendan Hamill",
+          "playerId": 51013,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "17",
+          "name": "Hiroshi Ibusuki",
+          "playerId": 26994,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "24",
+          "name": "Angus Thurgate",
+          "playerId": 51675,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "39",
+          "name": "Bruno Fornaroli",
+          "playerId": 50979,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "56",
+          "name": "Adama Traore",
+          "playerId": 218,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "56",
+          "name": "Daniel Arzani",
+          "playerId": 11885,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "57",
+          "name": "Ben Garuccio",
+          "playerId": 23922,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "69",
+          "name": "Abel Walatee",
+          "playerId": 818554,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "79",
+          "name": "Clarismario Santos",
+          "playerId": 745320,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "88",
+          "name": "Kasey Bos",
+          "playerId": 811820,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Noah Botic",
+          "playerId": 560916,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Hiroshi Ibusuki",
+          "playerId": 26994,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Matthew Grimaldi",
+          "playerId": 795527,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Noah Botic",
+          "playerId": 560916,
+          "teamId": 1803
+        }
+      ],
+      "date": "2025-01-10",
+      "homeTeamId": 868,
+      "awayTeamId": 1803,
+      "finalScore": [
+        3,
+        4
+      ]
+    },
+    "1986691": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2982",
+      "title": "Western Sydney Wanderers vs Auckland FC. Round 16, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "41",
+          "name": "Oscar Priestman",
+          "playerId": 795525,
+          "teamId": 2902
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Neyder Moreno",
+          "playerId": 43829,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Luis Felipe Gallegos",
+          "playerId": 23418,
+          "teamId": 4177
+        }
+      ],
+      "date": "2025-01-26",
+      "homeTeamId": 2902,
+      "awayTeamId": 4177,
+      "finalScore": [
+        0,
+        1
+      ]
+    },
+    "1996435": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2986",
+      "title": "Sydney FC vs Adelaide United. Round 17, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "18",
+          "name": "Zachary De Jesus",
+          "playerId": 795547,
+          "teamId": 869
+        },
+        {
+          "type": "Goal",
+          "minute": "36",
+          "name": "Joe Lolley",
+          "playerId": 18573,
+          "teamId": 869
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Ufuk Talay (N.O.F)",
+          "staff": true,
+          "teamId": 869
+        },
+        {
+          "type": "Goal",
+          "minute": "46",
+          "name": "Patryk Klimala",
+          "playerId": 17231,
+          "teamId": 869
+        },
+        {
+          "type": "Goal",
+          "minute": "49",
+          "name": "Dylan Pierias",
+          "playerId": 51005,
+          "teamId": 866
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "56",
+          "name": "Rhyan Grant",
+          "playerId": 51644,
+          "teamId": 869
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "57",
+          "name": "Jay Barnett",
+          "playerId": 50949,
+          "teamId": 866
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "61",
+          "name": "Jordan Courtney-Perkins",
+          "playerId": 51000,
+          "teamId": 869
+        },
+        {
+          "type": "Goal",
+          "minute": "75",
+          "name": "Adrian Segecic",
+          "playerId": 133854,
+          "teamId": 869
+        },
+        {
+          "type": "Goal",
+          "minute": "83",
+          "name": "Anthony Caceres",
+          "playerId": 51045,
+          "teamId": 869
+        }
+      ],
+      "date": "2025-02-01",
+      "homeTeamId": 869,
+      "awayTeamId": 866,
+      "finalScore": [
+        4,
+        1
+      ]
+    },
+    "1996436": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=2985",
+      "title": "Auckland FC vs Macarthur FC. Round 17, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "9",
+          "name": "Neyder Moreno",
+          "playerId": 43829,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "19",
+          "name": "Jake Hollman",
+          "playerId": 51648,
+          "teamId": 1804
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "31",
+          "name": "Ivan Vujica",
+          "playerId": 51014,
+          "teamId": 1804
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "34",
+          "name": "Luke Brattan",
+          "playerId": 51044,
+          "teamId": 1804
+        },
+        {
+          "type": "Goal",
+          "minute": "80",
+          "name": "Louis Verstraete",
+          "playerId": 14736,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Louis Verstraete",
+          "playerId": 14736,
+          "teamId": 4177
+        }
+      ],
+      "date": "2025-02-01",
+      "homeTeamId": 4177,
+      "awayTeamId": 1804,
+      "finalScore": [
+        2,
+        1
+      ]
+    },
+    "2006229": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3012",
+      "title": "Melbourne City vs Macarthur FC. Round 22, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "11",
+          "name": "Max Caputo",
+          "playerId": 159945,
+          "teamId": 2380
+        },
+        {
+          "type": "Goal",
+          "minute": "33",
+          "name": "Max Caputo",
+          "playerId": 159945,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "57",
+          "name": "Jake Hollman",
+          "playerId": 51648,
+          "teamId": 1804
+        },
+        {
+          "type": "Penalty",
+          "minute": "74",
+          "name": "Max Caputo",
+          "playerId": 159945,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "86",
+          "name": "Yonatan Cohen",
+          "playerId": 22937,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "88",
+          "name": "Peter Makrillos",
+          "playerId": 179963,
+          "teamId": 1804
+        }
+      ],
+      "date": "2025-03-07",
+      "homeTeamId": 2380,
+      "awayTeamId": 1804,
+      "finalScore": [
+        2,
+        0
+      ]
+    },
+    "2006363": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3015",
+      "title": "Melbourne Victory vs Central Coast Mariners. Round 22, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "9",
+          "name": "Nishan Velupillay",
+          "playerId": 50955,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "41",
+          "name": "Bruno Fornaroli",
+          "playerId": 50979,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "55",
+          "name": "Nishan Velupillay",
+          "playerId": 50955,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "56",
+          "name": "Christian Theoharous",
+          "playerId": 795509,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "58",
+          "name": "Nicholas Duarte",
+          "playerId": 797424,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "85",
+          "name": "Josh Rawlins",
+          "playerId": 50977,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Zinedine Machach",
+          "playerId": 11117,
+          "teamId": 868
+        }
+      ],
+      "date": "2025-03-08",
+      "homeTeamId": 868,
+      "awayTeamId": 870,
+      "finalScore": [
+        3,
+        0
+      ]
+    },
+    "2007448": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3021",
+      "title": "Perth Glory vs Brisbane Roar. Round 23, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "7",
+          "name": "Luke Amos",
+          "playerId": 12185,
+          "teamId": 871
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "16",
+          "name": "Jack Hingert",
+          "playerId": 51722,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "28",
+          "name": "Nikola Mileusnic",
+          "playerId": 23926,
+          "teamId": 871
+        },
+        {
+          "type": "Goal",
+          "minute": "37",
+          "name": "Asumah Abubakar",
+          "playerId": 37087,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Tomislav Mrcela",
+          "playerId": 560989,
+          "teamId": 871
+        },
+        {
+          "type": "Goal",
+          "minute": "51",
+          "name": "Samuel Klein",
+          "playerId": 965695,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "81",
+          "name": "Keegan Jelacic",
+          "playerId": 560986,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "88",
+          "name": "Adam Taggart",
+          "playerId": 211,
+          "teamId": 871
+        },
+        {
+          "type": "Goal",
+          "minute": "89",
+          "name": "Samuel Klein",
+          "playerId": 965695,
+          "teamId": 1802
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Matt Acton",
+          "playerId": 50950,
+          "teamId": 1802
+        }
+      ],
+      "date": "2025-03-15",
+      "homeTeamId": 871,
+      "awayTeamId": 1802,
+      "finalScore": [
+        1,
+        3
+      ]
+    },
+    "2007721": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3022",
+      "title": "Auckland FC vs Central Coast Mariners. Round 23, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "10",
+          "name": "Guillermo May",
+          "playerId": 38673,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "71",
+          "name": "Vitor Feijao",
+          "playerId": 170488,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "77",
+          "name": "Brian Kaltak",
+          "playerId": 795510,
+          "teamId": 870
+        },
+        {
+          "type": "Goal",
+          "minute": "78",
+          "name": "Callan Elliot",
+          "playerId": 51713,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Nicholas Duarte",
+          "playerId": 797424,
+          "teamId": 870
+        }
+      ],
+      "date": "2025-03-16",
+      "homeTeamId": 4177,
+      "awayTeamId": 870,
+      "finalScore": [
+        2,
+        2
+      ]
+    },
+    "2010085": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3032",
+      "title": "Melbourne City vs Central Coast Mariners. Round 25, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "6",
+          "name": "Alou Kuol",
+          "playerId": 51668,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "7",
+          "name": "German Ferreyra",
+          "playerId": 114464,
+          "teamId": 2380
+        },
+        {
+          "type": "Goal",
+          "minute": "29",
+          "name": "Medin Memeti",
+          "playerId": 795151,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Nathaniel Atkinson",
+          "playerId": 104563,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Christian Theoharous",
+          "playerId": 795509,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Vitor Feijao",
+          "playerId": 170488,
+          "teamId": 870
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "85",
+          "name": "Kai Trewin",
+          "playerId": 50992,
+          "teamId": 2380
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "89",
+          "name": "Aziz Behich",
+          "playerId": 11891,
+          "teamId": 2380
+        }
+      ],
+      "date": "2025-04-05",
+      "homeTeamId": 2380,
+      "awayTeamId": 870,
+      "finalScore": [
+        1,
+        0
+      ]
+    },
+    "2011166": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3037",
+      "title": "Wellington Phoenix vs Melbourne Victory. Round 26, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "4",
+          "name": "Nishan Velupillay",
+          "playerId": 50955,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "10",
+          "name": "Corban Piper",
+          "playerId": 957734,
+          "teamId": 867
+        },
+        {
+          "type": "Goal",
+          "minute": "45",
+          "name": "Zinedine Machach",
+          "playerId": 11117,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "50",
+          "name": "Nikos Vergos",
+          "playerId": 29075,
+          "teamId": 868
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "57",
+          "name": "Lachlan Jackson",
+          "playerId": 51685,
+          "teamId": 868
+        },
+        {
+          "type": "Goal",
+          "minute": "75",
+          "name": "Paulo Retre",
+          "playerId": 51046,
+          "teamId": 867
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "78",
+          "name": "Brendan Hamill",
+          "playerId": 51013,
+          "teamId": 868
+        }
+      ],
+      "date": "2025-04-12",
+      "homeTeamId": 867,
+      "awayTeamId": 868,
+      "finalScore": [
+        2,
+        3
+      ]
+    },
+    "2013725": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3053",
+      "title": "Western United vs Sydney FC. Round 28, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "4",
+          "name": "Matthew Grimaldi",
+          "playerId": 795527,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "28",
+          "name": "Ben Garuccio",
+          "playerId": 23922,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "45",
+          "name": "Riku Danzaki",
+          "playerId": 26844,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "77",
+          "name": "Alexandar Popovic",
+          "playerId": 560894,
+          "teamId": 869
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "86",
+          "name": "Wataru Kamijo",
+          "playerId": 795544,
+          "teamId": 869
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "87",
+          "name": "Kyle Shaw",
+          "playerId": 998256,
+          "teamId": 869
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Jordan Lauton",
+          "playerId": 809670,
+          "teamId": 1803
+        }
+      ],
+      "date": "2025-04-27",
+      "homeTeamId": 1803,
+      "awayTeamId": 869,
+      "finalScore": [
+        1,
+        0
+      ]
+    },
+    "2015213": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3057",
+      "title": "Western United vs Auckland FC. Round 29, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "18",
+          "name": "Michael Ruhs",
+          "playerId": 795529,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "23",
+          "name": "Noah Botic",
+          "playerId": 560916,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "30",
+          "name": "Francis de Vries",
+          "playerId": 133498,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "49",
+          "name": "Angus Thurgate",
+          "playerId": 51675,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "57",
+          "name": "Michael Ruhs",
+          "playerId": 795529,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "62",
+          "name": "Neyder Moreno",
+          "playerId": 43829,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "74",
+          "name": "Angus Thurgate",
+          "playerId": 51675,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "78",
+          "name": "Abel Walatee",
+          "playerId": 818554,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Jesse Randall",
+          "playerId": 624628,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "90",
+          "name": "Oliver Lavale",
+          "playerId": 818284,
+          "teamId": 1803
+        }
+      ],
+      "date": "2025-05-03",
+      "homeTeamId": 1803,
+      "awayTeamId": 4177,
+      "finalScore": [
+        4,
+        2
+      ]
+    },
+    "2016236": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3079",
+      "title": "Western United vs Adelaide United. Finals Week 1, 2024-25",
+      "events": [
+        {
+          "type": "Goal",
+          "minute": "3",
+          "name": "Luka Jovanovic",
+          "playerId": 797295,
+          "teamId": 866
+        },
+        {
+          "type": "Goal",
+          "minute": "20",
+          "name": "Noah Botic",
+          "playerId": 560916,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "31",
+          "name": "Noah Botic",
+          "playerId": 560916,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "34",
+          "name": "Dylan Leonard",
+          "playerId": 957737,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "62",
+          "name": "Noah Botic",
+          "playerId": 560916,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "63",
+          "name": "Stefan Mauk",
+          "playerId": 50959,
+          "teamId": 866
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "73",
+          "name": "Riku Danzaki",
+          "playerId": 26844,
+          "teamId": 1803
+        },
+        {
+          "type": "Goal",
+          "minute": "79",
+          "name": "Stefan Mauk",
+          "playerId": 50959,
+          "teamId": 866
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "86",
+          "name": "Panagiotis Kikianis",
+          "playerId": 809759,
+          "teamId": 866
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "89",
+          "name": "Hiroshi Ibusuki",
+          "playerId": 26994,
+          "teamId": 1803
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "90",
+          "name": "Ramy Najjarine",
+          "playerId": 51690,
+          "teamId": 1803
+        }
+      ],
+      "date": "2025-05-09",
+      "homeTeamId": 1803,
+      "awayTeamId": 866,
+      "finalScore": [
+        3,
+        2
+      ]
+    },
+    "2017461": {
+      "sourceUrl": "https://www.ultimatealeague.com/match/?match_id=3082",
+      "title": "Melbourne Victory vs Auckland FC. Finals Week 2, 2024-25",
+      "events": [
+        {
+          "type": "Yellow Card",
+          "minute": "60",
+          "name": "Marlee Francois",
+          "playerId": 582974,
+          "teamId": 4177
+        },
+        {
+          "type": "Goal",
+          "minute": "64",
+          "name": "Logan Rogerson",
+          "playerId": 133501,
+          "teamId": 4177
+        },
+        {
+          "type": "Yellow Card",
+          "minute": "85",
+          "name": "Lachlan Jackson",
+          "playerId": 51685,
+          "teamId": 868
+        }
+      ],
+      "date": "2025-05-17",
+      "homeTeamId": 868,
+      "awayTeamId": 4177,
+      "finalScore": [
+        0,
+        1
+      ]
+    }
+  }
+}

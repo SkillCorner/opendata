@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1412">
+  <title>Touchline — Match replay</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" class="mark-bg"/>
+          <rect x="6.5" y="9" width="23" height="18" rx="2.5" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.5"/>
+          <line x1="18" y1="9" x2="18" y2="27" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="3.4" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.5"/>
+          <path d="M10.5 22.5L23 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M18.8 13.1H23.6V17.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10.5" cy="22.5" r="2" fill="currentColor"/>
+        </svg>
+        <div class="brand-wordmark">
+          <h1>Touchline</h1>
+        </div>
+      </div>
+
+      <div class="match-picker" aria-label="Match selection">
+        <div class="select-wrap">
+          <select id="match-select" aria-label="Select a match"><option>Loading matches…</option></select>
+        </div>
+        <span id="final-result" class="final-result" hidden></span>
+        <span id="fixture-date" class="fixture-date"></span>
+      </div>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to light theme" title="Toggle dark / light theme">
+        <span class="theme-thumb" aria-hidden="true"></span>
+        <span class="theme-opt theme-opt-dark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.5 11.7A6.8 6.8 0 0 1 8.3 3.5a6.8 6.8 0 1 0 8.2 8.2Z"/>
+          </svg>
+        </span>
+        <span class="theme-opt theme-opt-light" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="3.4"/>
+            <path d="M10 2.5v1.6M10 15.9v1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M2.5 10h1.6M15.9 10h1.6M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1"/>
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <section class="replay" aria-label="Football match replay">
+      <div class="scoreboard">
+        <div class="team home">
+          <svg class="kit-shirt home-color" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <path d="M12.5 5.5C14 8.2 22 8.2 23.5 5.5L27 6.8L33 12.2L29.2 17.8L25.5 15.2V30.5C25.5 31.3 24.8 32 24 32H12C11.2 32 10.5 31.3 10.5 30.5V15.2L6.8 17.8L3 12.2L9 6.8L12.5 5.5Z" fill="currentColor" stroke="var(--kit-stroke)" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <strong id="home-name">Home</strong>
+        </div>
+
+        <div class="score-center">
+          <div id="current-score" class="current-score" role="status" aria-label="Current score">
+            <span id="home-score">—</span>
+            <span class="score-divider">:</span>
+            <span id="away-score">—</span>
+          </div>
+          <div class="match-clock">
+            <span id="period-label">1H</span>
+            <time id="clock">00:00</time>
+          </div>
+        </div>
+
+        <div class="team away">
+          <strong id="away-name">Away</strong>
+          <svg class="kit-shirt away-color" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <path d="M12.5 5.5C14 8.2 22 8.2 23.5 5.5L27 6.8L33 12.2L29.2 17.8L25.5 15.2V30.5C25.5 31.3 24.8 32 24 32H12C11.2 32 10.5 31.3 10.5 30.5V15.2L6.8 17.8L3 12.2L9 6.8L12.5 5.5Z" fill="currentColor" stroke="var(--kit-stroke)" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="pitch-wrap" id="pitch-wrap">
+        <canvas id="pitch" role="img" aria-label="Top-down football pitch showing player and ball positions">Your browser must support canvas to display the replay.</canvas>
+        <div class="goal-banner" id="goal-banner" hidden>
+          <span id="goal-type">GOAL</span>
+          <div class="goal-details">
+            <strong id="goal-scorer"></strong>
+            <small id="goal-team"></small>
+          </div>
+          <time id="goal-minute"></time>
+        </div>
+        <div class="loading" id="loading" role="status">
+          <div class="loading-card">
+            <svg class="loading-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.5"/>
+              <path d="M18 4a14 14 0 0 1 14 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <strong id="loading-title">Loading match</strong>
+            <span id="loading-detail">Reading local match data…</span>
+            <progress id="load-progress" max="1" value="0" aria-label="Loading match"></progress>
+            <button id="retry" hidden>Try again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitch-bar">
+        <span id="direction-label" class="pitch-direction">Home →</span>
+        <span id="possession-label" class="pitch-possession"></span>
+        <span id="ball-status" class="ball-status">Ball · —</span>
+      </div>
+
+      <div class="transport">
+        <div class="timeline-wrap">
+          <div class="timeline-rail">
+            <input id="timeline" type="range" min="0" max="1" step="0.1" value="0" aria-label="Replay timeline" disabled>
+            <div id="goal-markers" class="goal-markers" role="group" aria-label="Match events: select a marker to seek"></div>
+          </div>
+          <span id="elapsed" class="elapsed">00:00 / 00:00</span>
+        </div>
+
+        <div class="controls">
+          <div class="periods" role="group" aria-label="Jump to half">
+            <button id="first-half" class="active" disabled>1st half</button>
+            <button id="second-half" disabled>2nd half</button>
+          </div>
+
+          <div class="play-controls">
+            <button id="prev-event" class="ctrl-btn" aria-label="Previous event" title="Previous event" disabled>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4.5h2v11H4v-11zm12 .8v9.4L8.5 10 16 5.3z"/></svg>
+            </button>
+            <button id="back" class="ctrl-btn skip-btn" aria-label="Skip back ten seconds" title="Back 10s (←)" disabled>−10s</button>
+            <button id="play" class="play-button" aria-label="Play" title="Play / pause (Space)" disabled>
+              <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.5 5h4v14h-4V5zm7 0h4v14h-4V5z"/></svg>
+            </button>
+            <button id="forward" class="ctrl-btn skip-btn" aria-label="Skip forward ten seconds" title="Forward 10s (→)" disabled>+10s</button>
+            <button id="next-event" class="ctrl-btn" aria-label="Next event" title="Next event" disabled>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 4.5h2v11h-2v-11zM4 5.3L11.5 10 4 14.7V5.3z"/></svg>
+            </button>
+          </div>
+
+          <div class="speed">
+            <input id="speed" type="range" min="-2" max="3" step="1" value="0" aria-label="Playback speed" aria-valuetext="1×" title="Playback speed">
+            <output id="speed-value" for="speed">1×</output>
+            <details id="playback-more" class="playback-more">
+              <summary aria-label="More playback controls" title="Frame step & restart">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/><circle cx="15.5" cy="10" r="1.6" fill="currentColor"/></svg>
+              </summary>
+              <div class="playback-menu" role="group" aria-label="Additional playback controls">
+                <button id="restart" disabled>Restart <span>↶</span></button>
+                <button id="step-back" disabled>Prev frame <kbd>,</kbd></button>
+                <button id="step" disabled>Next frame <kbd>.</kbd></button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="utility-bar">
+        <div class="view-group" role="group" aria-label="Pitch display options">
+          <label class="pill-toggle">
+            <input id="show-names" type="checkbox">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Names</span>
+          </label>
+          <label class="pill-toggle" title="Estimated speed (km/h) and movement direction from smoothed positions; dashed = extrapolated">
+            <input id="show-speed" type="checkbox" disabled>
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Speed</span>
+          </label>
+          <div class="legend" aria-label="Marker legend">
+            <span><i class="legend-ball"></i>Ball</span>
+            <span><i class="legend-detected"></i>Detected</span>
+            <span><i class="legend-estimated"></i>Est.</span>
+          </div>
+        </div>
+
+        <div class="event-filters" role="group" aria-label="Timeline event filters">
+          <label class="pill-toggle">
+            <input id="show-goals" data-event-kind="goal" type="checkbox" checked>
+            <svg class="goal-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5"/>
+              <polygon points="8,5.2 10.6,7.1 9.6,10.2 6.4,10.2 5.4,7.1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="goal-count">0</span>
+          </label>
+          <label class="pill-toggle">
+            <input id="show-yellow" data-event-kind="yellow" type="checkbox" checked>
+            <i class="card-icon yellow-card" aria-hidden="true"></i>
+            <span id="yellow-count">0</span>
+          </label>
+          <label class="pill-toggle">
+            <input id="show-red" data-event-kind="red" type="checkbox" checked>
+            <i class="card-icon red-card" aria-hidden="true"></i>
+            <span id="red-count">0</span>
+          </label>
+        </div>
+      </div>
+
+      <details class="match-events">
+        <summary>Match events <span id="event-summary"></span></summary>
+        <div id="event-list" class="event-list"></div>
+        <p class="event-source">Card times approximate · <a id="report-source" target="_blank" rel="noopener noreferrer">Ultimate A-League</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
+      </details>
+    </section>
+
+    <section class="analytics" aria-label="Synchronized match analytics">
+      <div class="analytics-header">
+        <h2>Match pulse</h2>
+        <div class="analytics-tools">
+          <details id="indicator-picker" class="indicator-picker">
+            <summary>＋ Indicators <span id="indicator-count">4</span></summary>
+            <div class="indicator-menu">
+              <input id="indicator-search" type="search" placeholder="Search shots, pressure, runs…" aria-label="Find an indicator">
+              <div id="indicator-options"></div>
+              <button id="reset-indicators" type="button">Reset defaults</button>
+            </div>
+          </details>
+          <label class="pill-toggle">
+            <input id="show-analytics" type="checkbox" checked>
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Panels</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="analytics-body">
+        <div class="analytics-subbar">
+          <div id="selected-indicators" class="selected-indicators" role="group" aria-label="Selected indicators; reorder or remove panels"></div>
+          <div class="chart-legend">
+            <span class="chart-home" id="chart-home-name">Home</span>
+            <span class="chart-away" id="chart-away-name">Away</span>
+          </div>
+        </div>
+        <canvas id="analytics-canvas" tabindex="0" role="slider" aria-label="Match analytics; click or use left and right arrows to seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+        <output id="chart-readout">Load a match to inspect indicators.</output>
+      </div>
+    </section>
+
+    <section class="analytics season-section" aria-label="Player season comparison">
+      <details id="season-comparison">
+        <summary>Player comparison <span>2024/25 season aggregates</span></summary>
+        <div class="comparison-controls">
+          <label>Player A<select id="compare-player-a"></select></label>
+          <label>Player B<select id="compare-player-b"></select></label>
+        </div>
+        <p id="comparison-status" role="status"></p>
+        <div class="comparison-table-wrap">
+          <table id="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th id="compare-name-a" scope="col">Player A</th>
+                <th id="compare-name-b" scope="col">Player B</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-values"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footnote">
+      <span>SkillCorner Open Data · <span id="score-note">Score synced to events</span></span>
+      <span id="frame-label">Frame —</span>
+    </footer>
+  </main>
+</body>
+</html>
